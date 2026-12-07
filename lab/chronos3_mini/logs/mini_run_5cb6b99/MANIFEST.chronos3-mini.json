@@ -1,0 +1,80 @@
+{
+  "repo_id": "amazon/chronos-3-mini",
+  "requested_revision": "5cb6b99d5bc3d8c2817dd54045e683835aba4746",
+  "commit": "5cb6b99d5bc3d8c2817dd54045e683835aba4746",
+  "license": "apache-2.0",
+  "card_data": {
+    "datasets": [
+      "autogluon/chronos_datasets",
+      "Salesforce/GiftEvalPretrain",
+      "Datadog/BOOM",
+      "Dingdong-Inc/FreshRetailNet-50K",
+      "hq-bench/quito-corpus"
+    ],
+    "library_name": "chronos-forecasting",
+    "license": "apache-2.0",
+    "pipeline_tag": "time-series-forecasting",
+    "tags": [
+      "time series",
+      "forecasting",
+      "foundation models",
+      "pretrained models",
+      "safetensors"
+    ],
+    "model_id": "chronos-3",
+    "leaderboards": [
+      "Salesforce/GIFT-Eval",
+      "autogluon/fev-leaderboard",
+      "Real-TSF/TIME-leaderboard"
+    ]
+  },
+  "download_seconds": 5.44,
+  "huggingface_hub": "2.6.0",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size": 1519,
+      "present": true,
+      "sha256_actual": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "git_blob_sha1_expected": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "git_blob_sha1_actual": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "match": true
+    },
+    {
+      "path": "README.md",
+      "size": 8271,
+      "present": true,
+      "sha256_actual": "7ed5d3e793bcde09ce8f3df9dbede474cf18ca53a3e13fb5bb16c616213952eb",
+      "git_blob_sha1_expected": "9acefcfc477105496b8a2f9c39a69e6c26189da4",
+      "git_blob_sha1_actual": "9acefcfc477105496b8a2f9c39a69e6c26189da4",
+      "match": true
+    },
+    {
+      "path": "TRAINING_DATA.md",
+      "size": 15454,
+      "present": true,
+      "sha256_actual": "06ce0ffa4f1a46a8833b284e973e201e9dc1537f796ab1bf4699c01ee6b5ce54",
+      "git_blob_sha1_expected": "0db3cc159313feb3bca0ea6e3148e7e835692c9e",
+      "git_blob_sha1_actual": "0db3cc159313feb3bca0ea6e3148e7e835692c9e",
+      "match": true
+    },
+    {
+      "path": "config.json",
+      "size": 2220,
+      "present": true,
+      "sha256_actual": "3cef5aa4c2a8621292c12b2918b43a817a303efca30af38859726c4245a7b014",
+      "git_blob_sha1_expected": "0a148325e1c608f5065504a8828cc44f9389850c",
+      "git_blob_sha1_actual": "0a148325e1c608f5065504a8828cc44f9389850c",
+      "match": true
+    },
+    {
+      "path": "model.safetensors",
+      "size": 92882932,
+      "present": true,
+      "sha256_expected": "dc42c2b3f18cfac3838af76fc325a54a88ddf44b170268a80f719b133504ca4c",
+      "sha256_actual": "dc42c2b3f18cfac3838af76fc325a54a88ddf44b170268a80f719b133504ca4c",
+      "match": true
+    }
+  ],
+  "all_verified": true
+}

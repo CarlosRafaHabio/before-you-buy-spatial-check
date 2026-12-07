@@ -1,0 +1,632 @@
+{
+  "A_all_zero": {
+    "default_day1_levels": {
+      "0.001": 0.0,
+      "0.01": 0.0,
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "0.9": 0.0,
+      "0.99": 0.0,
+      "0.999": 11.0
+    },
+    "raw_day1_levels": {
+      "0.001": -0.242,
+      "0.01": -0.0,
+      "0.1": -0.0,
+      "0.5": 0.0,
+      "0.9": 0.0,
+      "0.99": 0.004,
+      "0.999": 5.338
+    },
+    "no_upsampling_day1_levels": {
+      "0.001": 0.0,
+      "0.01": 0.0,
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "0.9": 0.0,
+      "0.99": 0.0,
+      "0.999": 5.0
+    },
+    "default_all_days_q999": [
+      11.0,
+      49.0,
+      117.0,
+      216.0,
+      177.0,
+      2297.0,
+      2861.0
+    ],
+    "agg_sum7_levels": {
+      "0.001": 0.0,
+      "0.01": 0.0,
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "0.9": 0.0,
+      "0.99": 60.0,
+      "0.999": 2301.0
+    },
+    "agg_max7_levels": {
+      "0.001": 0.0,
+      "0.01": 0.0,
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "0.9": 0.0,
+      "0.99": 9.0,
+      "0.999": 329.0
+    },
+    "implied_P_rain_gt0_day1": 0.0050000000000000044
+  },
+  "B_day1_vs_horizon": {
+    "seasonal_window": {
+      "default_h1_vs_h7": {
+        "max_all": 21.144,
+        "max_central_5_95": 3.337,
+        "max_median": 0.455
+      },
+      "raw_h1_vs_h7": {
+        "max_all": 0.0,
+        "max_central_5_95": 0.0,
+        "max_median": 0.0
+      }
+    },
+    "extreme_recent": {
+      "default_h1_vs_h7": {
+        "max_all": 470.818,
+        "max_central_5_95": 89.885,
+        "max_median": 40.135
+      },
+      "raw_h1_vs_h7": {
+        "max_all": 0.0,
+        "max_central_5_95": 0.0,
+        "max_median": 0.0
+      }
+    },
+    "single_spike": {
+      "default_h1_vs_h7": {
+        "max_all": 45.436,
+        "max_central_5_95": 1.0,
+        "max_median": 0.013
+      },
+      "raw_h1_vs_h7": {
+        "max_all": 0.0,
+        "max_central_5_95": 0.0,
+        "max_median": 0.0
+      }
+    },
+    "wet_season": {
+      "default_h1_vs_h7": {
+        "max_all": 7.724,
+        "max_central_5_95": 1.403,
+        "max_median": 0.51
+      },
+      "raw_h1_vs_h7": {
+        "max_all": 0.0,
+        "max_central_5_95": 0.0,
+        "max_median": 0.0
+      }
+    }
+  },
+  "C_nesting": {
+    "wet_season": {
+      "default.sum": {
+        "frac": 0.0009,
+        "frac_central": 0.0,
+        "max_mm": 0.052,
+        "max_mm_central": 0.0
+      },
+      "default.max": {
+        "frac": 0.0027,
+        "frac_central": 0.0007,
+        "max_mm": 0.257,
+        "max_mm_central": 0.165
+      },
+      "default.min": {
+        "frac": 0.0133,
+        "frac_central": 0.0151,
+        "max_mm": 0.211,
+        "max_mm_central": 0.211
+      },
+      "raw.sum": {
+        "frac": 0.0467,
+        "frac_central": 0.0096,
+        "max_mm": 30.266,
+        "max_mm_central": 0.906
+      },
+      "raw.max": {
+        "frac": 0.0067,
+        "frac_central": 0.0007,
+        "max_mm": 1.736,
+        "max_mm_central": 0.165
+      },
+      "raw.min": {
+        "frac": 0.0146,
+        "frac_central": 0.0165,
+        "max_mm": 0.211,
+        "max_mm_central": 0.211
+      },
+      "no_snap.sum": {
+        "frac": 0.0009,
+        "frac_central": 0.0,
+        "max_mm": 0.052,
+        "max_mm_central": 0.0
+      },
+      "no_snap.max": {
+        "frac": 0.0027,
+        "frac_central": 0.0007,
+        "max_mm": 0.257,
+        "max_mm_central": 0.165
+      },
+      "no_snap.min": {
+        "frac": 0.0133,
+        "frac_central": 0.0151,
+        "max_mm": 0.211,
+        "max_mm_central": 0.211
+      }
+    },
+    "dry_season": {
+      "default.sum": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "default.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "default.min": {
+        "frac": 0.0385,
+        "frac_central": 0.0433,
+        "max_mm": 0.101,
+        "max_mm_central": 0.101
+      },
+      "raw.sum": {
+        "frac": 0.1884,
+        "frac_central": 0.1655,
+        "max_mm": 16.078,
+        "max_mm_central": 0.247
+      },
+      "raw.max": {
+        "frac": 0.007,
+        "frac_central": 0.0,
+        "max_mm": 0.402,
+        "max_mm_central": 0.0
+      },
+      "raw.min": {
+        "frac": 0.0467,
+        "frac_central": 0.0525,
+        "max_mm": 0.11,
+        "max_mm_central": 0.11
+      },
+      "no_snap.sum": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "no_snap.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "no_snap.min": {
+        "frac": 0.0461,
+        "frac_central": 0.0519,
+        "max_mm": 0.11,
+        "max_mm_central": 0.11
+      }
+    },
+    "seasonal_window": {
+      "default.sum": {
+        "frac": 0.0018,
+        "frac_central": 0.0017,
+        "max_mm": 0.007,
+        "max_mm_central": 0.003
+      },
+      "default.max": {
+        "frac": 0.0033,
+        "frac_central": 0.0024,
+        "max_mm": 0.012,
+        "max_mm_central": 0.004
+      },
+      "default.min": {
+        "frac": 0.0364,
+        "frac_central": 0.0412,
+        "max_mm": 0.253,
+        "max_mm_central": 0.253
+      },
+      "raw.sum": {
+        "frac": 0.1344,
+        "frac_central": 0.0982,
+        "max_mm": 37.988,
+        "max_mm_central": 1.382
+      },
+      "raw.max": {
+        "frac": 0.0091,
+        "frac_central": 0.0024,
+        "max_mm": 0.284,
+        "max_mm_central": 0.004
+      },
+      "raw.min": {
+        "frac": 0.0422,
+        "frac_central": 0.0477,
+        "max_mm": 0.253,
+        "max_mm_central": 0.253
+      },
+      "no_snap.sum": {
+        "frac": 0.0018,
+        "frac_central": 0.0017,
+        "max_mm": 0.007,
+        "max_mm_central": 0.003
+      },
+      "no_snap.max": {
+        "frac": 0.0033,
+        "frac_central": 0.0024,
+        "max_mm": 0.012,
+        "max_mm_central": 0.004
+      },
+      "no_snap.min": {
+        "frac": 0.0385,
+        "frac_central": 0.0436,
+        "max_mm": 0.253,
+        "max_mm_central": 0.253
+      }
+    },
+    "extreme_recent": {
+      "default.sum": {
+        "frac": 0.0006,
+        "frac_central": 0.0,
+        "max_mm": 0.766,
+        "max_mm_central": 0.0
+      },
+      "default.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "default.min": {
+        "frac": 0.01,
+        "frac_central": 0.0113,
+        "max_mm": 0.908,
+        "max_mm_central": 0.908
+      },
+      "raw.sum": {
+        "frac": 0.0388,
+        "frac_central": 0.0096,
+        "max_mm": 111.523,
+        "max_mm_central": 1.852
+      },
+      "raw.max": {
+        "frac": 0.0003,
+        "frac_central": 0.0,
+        "max_mm": 0.328,
+        "max_mm_central": 0.0
+      },
+      "raw.min": {
+        "frac": 0.01,
+        "frac_central": 0.0113,
+        "max_mm": 0.908,
+        "max_mm_central": 0.908
+      },
+      "no_snap.sum": {
+        "frac": 0.0006,
+        "frac_central": 0.0,
+        "max_mm": 0.766,
+        "max_mm_central": 0.0
+      },
+      "no_snap.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "no_snap.min": {
+        "frac": 0.01,
+        "frac_central": 0.0113,
+        "max_mm": 0.908,
+        "max_mm_central": 0.908
+      }
+    },
+    "all_zero": {
+      "default.sum": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "default.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "default.min": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "raw.sum": {
+        "frac": 0.0291,
+        "frac_central": 0.0,
+        "max_mm": 49.227,
+        "max_mm_central": 0.0
+      },
+      "raw.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "raw.min": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "no_snap.sum": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "no_snap.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "no_snap.min": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      }
+    },
+    "single_spike": {
+      "default.sum": {
+        "frac": 0.0027,
+        "frac_central": 0.0031,
+        "max_mm": 0.009,
+        "max_mm_central": 0.009
+      },
+      "default.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "default.min": {
+        "frac": 0.0367,
+        "frac_central": 0.0319,
+        "max_mm": 2.0,
+        "max_mm_central": 1.149
+      },
+      "raw.sum": {
+        "frac": 0.3808,
+        "frac_central": 0.3685,
+        "max_mm": 55.468,
+        "max_mm_central": 1.172
+      },
+      "raw.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "raw.min": {
+        "frac": 0.0452,
+        "frac_central": 0.0405,
+        "max_mm": 1.597,
+        "max_mm_central": 1.597
+      },
+      "no_snap.sum": {
+        "frac": 0.003,
+        "frac_central": 0.0034,
+        "max_mm": 0.009,
+        "max_mm_central": 0.009
+      },
+      "no_snap.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "no_snap.min": {
+        "frac": 0.0443,
+        "frac_central": 0.0395,
+        "max_mm": 1.597,
+        "max_mm_central": 1.597
+      }
+    },
+    "nan_gaps": {
+      "default.sum": {
+        "frac": 0.0003,
+        "frac_central": 0.0,
+        "max_mm": 0.389,
+        "max_mm_central": 0.0
+      },
+      "default.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "default.min": {
+        "frac": 0.0118,
+        "frac_central": 0.0134,
+        "max_mm": 0.093,
+        "max_mm_central": 0.093
+      },
+      "raw.sum": {
+        "frac": 0.0871,
+        "frac_central": 0.0522,
+        "max_mm": 40.001,
+        "max_mm_central": 1.551
+      },
+      "raw.max": {
+        "frac": 0.0033,
+        "frac_central": 0.0,
+        "max_mm": 2.045,
+        "max_mm_central": 0.0
+      },
+      "raw.min": {
+        "frac": 0.0118,
+        "frac_central": 0.0134,
+        "max_mm": 0.093,
+        "max_mm_central": 0.093
+      },
+      "no_snap.sum": {
+        "frac": 0.0003,
+        "frac_central": 0.0,
+        "max_mm": 0.389,
+        "max_mm_central": 0.0
+      },
+      "no_snap.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "no_snap.min": {
+        "frac": 0.0118,
+        "frac_central": 0.0134,
+        "max_mm": 0.093,
+        "max_mm_central": 0.093
+      }
+    },
+    "integer_mm": {
+      "default.sum": {
+        "frac": 0.0003,
+        "frac_central": 0.0,
+        "max_mm": 1.0,
+        "max_mm_central": 0.0
+      },
+      "default.max": {
+        "frac": 0.0,
+        "frac_central": 0.0,
+        "max_mm": 0.0,
+        "max_mm_central": 0.0
+      },
+      "default.min": {
+        "frac": 0.0009,
+        "frac_central": 0.001,
+        "max_mm": 1.0,
+        "max_mm_central": 1.0
+      },
+      "raw.sum": {
+        "frac": 0.101,
+        "frac_central": 0.0611,
+        "max_mm": 26.979,
+        "max_mm_central": 0.548
+      },
+      "raw.max": {
+        "frac": 0.0094,
+        "frac_central": 0.0003,
+        "max_mm": 1.316,
+        "max_mm_central": 0.016
+      },
+      "raw.min": {
+        "frac": 0.0561,
+        "frac_central": 0.0635,
+        "max_mm": 0.258,
+        "max_mm_central": 0.258
+      },
+      "no_snap.sum": {
+        "frac": 0.0003,
+        "frac_central": 0.0,
+        "max_mm": 0.264,
+        "max_mm_central": 0.0
+      },
+      "no_snap.max": {
+        "frac": 0.0009,
+        "frac_central": 0.0,
+        "max_mm": 0.056,
+        "max_mm_central": 0.0
+      },
+      "no_snap.min": {
+        "frac": 0.037,
+        "frac_central": 0.0419,
+        "max_mm": 0.258,
+        "max_mm_central": 0.258
+      }
+    }
+  },
+  "D_sum_bounds": {
+    "wet_season": {
+      "default": 0,
+      "no_snap": 0
+    },
+    "dry_season": {
+      "default": 11,
+      "no_snap": 0
+    },
+    "seasonal_window": {
+      "default": 2,
+      "no_snap": 0
+    },
+    "extreme_recent": {
+      "default": 0,
+      "no_snap": 0
+    },
+    "all_zero": {
+      "default": 64,
+      "no_snap": 0
+    },
+    "single_spike": {
+      "default": 77,
+      "no_snap": 0
+    },
+    "nan_gaps": {
+      "default": 0,
+      "no_snap": 0
+    },
+    "integer_mm": {
+      "default": 86,
+      "no_snap": 0
+    }
+  },
+  "E_cross_learning_on": {
+    "max_all": 95.902,
+    "max_central_5_95": 6.354,
+    "max_median": 0.874
+  },
+  "F_implied_dry_prob_day1": {
+    "wet_season": {
+      "mean_implied_P0": 0.166,
+      "mean_context_dry_share": 0.379
+    },
+    "dry_season": {
+      "mean_implied_P0": 0.537,
+      "mean_context_dry_share": 0.949
+    },
+    "seasonal_window": {
+      "mean_implied_P0": 0.321,
+      "mean_context_dry_share": 0.719
+    },
+    "extreme_recent": {
+      "mean_implied_P0": 0.116,
+      "mean_context_dry_share": 0.482
+    },
+    "all_zero": {
+      "mean_implied_P0": 0.995,
+      "mean_context_dry_share": 1.0
+    },
+    "single_spike": {
+      "mean_implied_P0": 0.606,
+      "mean_context_dry_share": 0.964
+    },
+    "nan_gaps": {
+      "mean_implied_P0": 0.217,
+      "mean_context_dry_share": 0.5
+    },
+    "integer_mm": {
+      "mean_implied_P0": 0.533,
+      "mean_context_dry_share": 0.58
+    }
+  }
+}

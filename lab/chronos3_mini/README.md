@@ -3,7 +3,12 @@
 Regime: ISOLATED_LAB · PUBLIC_SOURCES_ONLY · SYNTHETIC_DATA_ONLY · ZERO_SPEND · EVIDENCE_FIRST
 Data da execução: 2026-12-07 (UTC). Ambiente: Claude Code Cloud, container efêmero.
 
-## 1. Status: STOP PARCIAL. Nenhuma inferência do Chronos-3 Mini foi realizada.
+> **Atualização R5.2 (2026-12-07):** os hosts do Hugging Face foram liberados. Os pesos foram baixados e verificados
+> (commit `5cb6b99d…`, apache-2.0, 5/5 hashes) e a bateria sintética foi executada no modelo real.
+> **Ver [`RESULTS_R5.2.md`](RESULTS_R5.2.md).** As seções abaixo registram o estado R5.1 (bloqueio) e os achados de
+> código, confirmados no R5.2.
+
+## 1. Status R5.1 (histórico): STOP PARCIAL. Nenhuma inferência do Chronos-3 Mini foi realizada.
 
 **Impedimento essencial de acesso.** A política de rede do ambiente recusa todos os hosts do Hugging Face
 (`huggingface.co`, `hf.co`, `cdn-lfs.huggingface.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`): o proxy de
