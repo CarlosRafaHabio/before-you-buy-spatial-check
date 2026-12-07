@@ -1,0 +1,14 @@
+== date: 2026-12-07T10:53:32Z
+== python: Python 3.13.18 (/tmp/claude-0/s/903131704464/scratchpad/venv/bin/python)
+== cpu: 4 x Intel(R) Xeon(R) Processor @ 2.30GHz
+amx_tile avx2 avx512_bf16 avx512f 
+== ram: 15Gi total, 15Gi available
+== disk (cwd): 55G free of 252G
+== gpu: none (nvidia-smi absent)
+== proxy: HTTPS_PROXY=http://127.0.0.1:45427
+   200  https://pypi.org/simple/chronos-forecasting/
+   000  https://huggingface.co/api/models/amazon/chronos-3-mini
+   000  https://cas-bridge.xethub.hf.co
+   000  https://cdn-lfs.huggingface.co
+   200  https://raw.githubusercontent.com/amazon-science/chronos-forecasting/e92ce1f306e69c4a2f734057178dc33b7d11e218/pyproject.toml
+   000  https://download.pytorch.org/whl/cpu/

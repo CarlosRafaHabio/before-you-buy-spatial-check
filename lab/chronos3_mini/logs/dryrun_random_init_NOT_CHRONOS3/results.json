@@ -1,0 +1,5395 @@
+{
+  "label": "HARNESS DRY-RUN: RANDOM-INIT TOY MODEL \u2014 NOT CHRONOS-3 MINI",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5",
+    "cuda_available": false,
+    "chronos": "3.0.0",
+    "transformers": "5.26.0"
+  },
+  "scenarios": {
+    "wet_season": {
+      "scenario": "wet_season",
+      "n_series": 8,
+      "context_days": 28,
+      "future_days": 7,
+      "seed": 20261207,
+      "units": "mm/day",
+      "synthetic": true,
+      "frac_zero": 0.34375,
+      "frac_nan": 0.0,
+      "mean_mm": 7.332142857142856,
+      "max_mm": 70.2,
+      "integer_valued": false
+    },
+    "dry_season": {
+      "scenario": "dry_season",
+      "n_series": 8,
+      "context_days": 28,
+      "future_days": 7,
+      "seed": 20261207,
+      "units": "mm/day",
+      "synthetic": true,
+      "frac_zero": 0.9330357142857143,
+      "frac_nan": 0.0,
+      "mean_mm": 0.34151785714285715,
+      "max_mm": 23.3,
+      "integer_valued": false
+    },
+    "seasonal_window": {
+      "scenario": "seasonal_window",
+      "n_series": 8,
+      "context_days": 28,
+      "future_days": 7,
+      "seed": 20261207,
+      "units": "mm/day",
+      "synthetic": true,
+      "frac_zero": 0.7767857142857143,
+      "frac_nan": 0.0,
+      "mean_mm": 2.788839285714286,
+      "max_mm": 69.3,
+      "integer_valued": false
+    },
+    "extreme_recent": {
+      "scenario": "extreme_recent",
+      "n_series": 8,
+      "context_days": 28,
+      "future_days": 7,
+      "seed": 20261207,
+      "units": "mm/day",
+      "synthetic": true,
+      "frac_zero": 0.48214285714285715,
+      "frac_nan": 0.0,
+      "mean_mm": 10.64285714285714,
+      "max_mm": 203.9,
+      "integer_valued": false
+    },
+    "all_zero": {
+      "scenario": "all_zero",
+      "n_series": 8,
+      "context_days": 28,
+      "future_days": 7,
+      "seed": 20261207,
+      "units": "mm/day",
+      "synthetic": true,
+      "frac_zero": 1.0,
+      "frac_nan": 0.0,
+      "mean_mm": 0.0,
+      "max_mm": 0.0,
+      "integer_valued": true
+    },
+    "single_spike": {
+      "scenario": "single_spike",
+      "n_series": 8,
+      "context_days": 28,
+      "future_days": 7,
+      "seed": 20261207,
+      "units": "mm/day",
+      "synthetic": true,
+      "frac_zero": 0.9642857142857143,
+      "frac_nan": 0.0,
+      "mean_mm": 2.099107142857143,
+      "max_mm": 89.2,
+      "integer_valued": false
+    },
+    "nan_gaps": {
+      "scenario": "nan_gaps",
+      "n_series": 8,
+      "context_days": 28,
+      "future_days": 7,
+      "seed": 20261207,
+      "units": "mm/day",
+      "synthetic": true,
+      "frac_zero": 0.5027027027027027,
+      "frac_nan": 0.17410714285714285,
+      "mean_mm": 5.460540540540541,
+      "max_mm": 82.4,
+      "integer_valued": false
+    },
+    "integer_mm": {
+      "scenario": "integer_mm",
+      "n_series": 8,
+      "context_days": 28,
+      "future_days": 7,
+      "seed": 20261207,
+      "units": "mm/day",
+      "synthetic": true,
+      "frac_zero": 0.5848214285714286,
+      "frac_nan": 0.0,
+      "mean_mm": 4.214285714285714,
+      "max_mm": 53.0,
+      "integer_valued": true
+    }
+  },
+  "model": {
+    "class": "Chronos3Pipeline",
+    "model_context_length": 512,
+    "output_patch_size": 16,
+    "model_prediction_length": 64,
+    "max_output_patches": 4,
+    "quantiles": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "use_aggregation_head": true,
+    "has_text_config": false,
+    "n_parameters": 950986,
+    "dtype": "torch.float32",
+    "device": "cpu",
+    "d_model": 128,
+    "num_layers": 2,
+    "load_seconds": 0.0,
+    "rss_mb_after_load": 870.4
+  },
+  "performance": {
+    "torch_threads": 4,
+    "latency_1series_h1_default_ms": {
+      "median": 4.992949999973462,
+      "p90": 5.331758599947989
+    },
+    "latency_1series_h1_raw_ms": {
+      "median": 2.7558424999938325,
+      "p90": 4.266641599917873
+    },
+    "latency_1series_h3_default_ms": {
+      "median": 2.590610499964896,
+      "p90": 3.5077648999276785
+    },
+    "latency_1series_h3_raw_ms": {
+      "median": 3.294026500043401,
+      "p90": 3.6026178999236436
+    },
+    "latency_1series_h7_default_ms": {
+      "median": 2.533148499935578,
+      "p90": 2.6085886000942082
+    },
+    "latency_1series_h7_raw_ms": {
+      "median": 2.227290999996967,
+      "p90": 2.343295800017131
+    },
+    "latency_1series_agg_sum_h7_ms": {
+      "median": 3.714604500032692,
+      "p90": 3.8335701000278277
+    },
+    "throughput": [
+      {
+        "n_series": 1,
+        "batch_size": 128,
+        "cross_learning": false,
+        "seconds": 0.0025878919999513528,
+        "series_per_s": 386.414889036636,
+        "rss_mb": 897.03125,
+        "peak_rss_mb": 896.60546875
+      },
+      {
+        "n_series": 1,
+        "batch_size": 512,
+        "cross_learning": false,
+        "seconds": 0.0025887200000624944,
+        "series_per_s": 386.2912945300608,
+        "rss_mb": 897.03125,
+        "peak_rss_mb": 896.60546875
+      },
+      {
+        "n_series": 1,
+        "batch_size": 128,
+        "cross_learning": true,
+        "seconds": 0.0025207909999380718,
+        "series_per_s": 396.7008768376938,
+        "rss_mb": 897.03515625,
+        "peak_rss_mb": 896.60546875
+      },
+      {
+        "n_series": 8,
+        "batch_size": 128,
+        "cross_learning": false,
+        "seconds": 0.003481394999994336,
+        "series_per_s": 2297.9294219739545,
+        "rss_mb": 897.0390625,
+        "peak_rss_mb": 896.60546875
+      },
+      {
+        "n_series": 8,
+        "batch_size": 512,
+        "cross_learning": false,
+        "seconds": 0.0033066610000105356,
+        "series_per_s": 2419.3589847808744,
+        "rss_mb": 897.0390625,
+        "peak_rss_mb": 896.60546875
+      },
+      {
+        "n_series": 8,
+        "batch_size": 128,
+        "cross_learning": true,
+        "seconds": 0.004617091999989498,
+        "series_per_s": 1732.6923526796081,
+        "rss_mb": 897.046875,
+        "peak_rss_mb": 896.60546875
+      },
+      {
+        "n_series": 32,
+        "batch_size": 128,
+        "cross_learning": false,
+        "seconds": 0.006586697999978242,
+        "series_per_s": 4858.276483923463,
+        "rss_mb": 897.0625,
+        "peak_rss_mb": 896.60546875
+      },
+      {
+        "n_series": 32,
+        "batch_size": 512,
+        "cross_learning": false,
+        "seconds": 0.005514081999990594,
+        "series_per_s": 5803.32320049912,
+        "rss_mb": 897.0625,
+        "peak_rss_mb": 896.60546875
+      },
+      {
+        "n_series": 32,
+        "batch_size": 128,
+        "cross_learning": true,
+        "seconds": 0.007263969000064208,
+        "series_per_s": 4405.305143746779,
+        "rss_mb": 897.06640625,
+        "peak_rss_mb": 896.60546875
+      },
+      {
+        "n_series": 128,
+        "batch_size": 128,
+        "cross_learning": false,
+        "seconds": 0.013754069000015079,
+        "series_per_s": 9306.336910179793,
+        "rss_mb": 903.30859375,
+        "peak_rss_mb": 902.85546875
+      },
+      {
+        "n_series": 128,
+        "batch_size": 512,
+        "cross_learning": false,
+        "seconds": 0.013318806000029326,
+        "series_per_s": 9610.471088753613,
+        "rss_mb": 903.3125,
+        "peak_rss_mb": 902.85546875
+      },
+      {
+        "n_series": 128,
+        "batch_size": 128,
+        "cross_learning": true,
+        "seconds": 0.020291881000048306,
+        "series_per_s": 6307.941585094812,
+        "rss_mb": 898.44140625,
+        "peak_rss_mb": 906.18359375
+      },
+      {
+        "n_series": 512,
+        "batch_size": 128,
+        "cross_learning": false,
+        "seconds": 0.06946714100001827,
+        "series_per_s": 7370.391132116195,
+        "rss_mb": 904.7421875,
+        "peak_rss_mb": 906.18359375
+      },
+      {
+        "n_series": 512,
+        "batch_size": 512,
+        "cross_learning": false,
+        "seconds": 0.14820225900007244,
+        "series_per_s": 3454.738162930092,
+        "rss_mb": 902.359375,
+        "peak_rss_mb": 931.49609375
+      },
+      {
+        "n_series": 512,
+        "batch_size": 128,
+        "cross_learning": true,
+        "seconds": 0.0932547050000494,
+        "series_per_s": 5490.33960270132,
+        "rss_mb": 909.7421875,
+        "peak_rss_mb": 931.49609375
+      },
+      {
+        "n_series": 2048,
+        "batch_size": 128,
+        "cross_learning": false,
+        "seconds": 0.23029659100006938,
+        "series_per_s": 8892.880225045898,
+        "rss_mb": 917.421875,
+        "peak_rss_mb": 931.49609375
+      },
+      {
+        "n_series": 2048,
+        "batch_size": 512,
+        "cross_learning": false,
+        "seconds": 0.2825763210000787,
+        "series_per_s": 7247.599490119449,
+        "rss_mb": 917.453125,
+        "peak_rss_mb": 934.6015625
+      }
+    ],
+    "peak_rss_mb": 934.6015625
+  },
+  "battery_seconds": 22.49104861300009,
+  "checks": [
+    {
+      "id": "T0.info",
+      "desc": "model metadata",
+      "status": "INFO",
+      "class": "Chronos3Pipeline",
+      "model_context_length": 512,
+      "output_patch_size": 16,
+      "model_prediction_length": 64,
+      "max_output_patches": 4,
+      "use_aggregation_head": true,
+      "has_text_config": false,
+      "n_parameters": 950986,
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "d_model": 128,
+      "num_layers": 2,
+      "load_seconds": 0.0,
+      "rss_mb_after_load": 870.4,
+      "n_quantiles": 13
+    },
+    {
+      "id": "T0.ctx28",
+      "desc": "context of 28 days fits model_context_length",
+      "status": "PASS"
+    },
+    {
+      "id": "T0.h7",
+      "desc": "horizon 7 within one forward pass (no autoregressive unrolling)",
+      "status": "PASS",
+      "model_prediction_length": 64
+    },
+    {
+      "id": "T0.agghead",
+      "desc": "checkpoint has the aggregation head (sum/max/min)",
+      "status": "PASS"
+    },
+    {
+      "id": "T0.quantiles_sym",
+      "desc": "quantile levels symmetric and contain 0.5",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.wet_season.h1.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        1
+      ]
+    },
+    {
+      "id": "T1.wet_season.h1.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.wet_season.h1.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.wet_season.h1.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.wet_season.h1.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.wet_season.h1.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.2885,
+      "min_raw": -63.7782
+    },
+    {
+      "id": "T1.wet_season.h3.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        3
+      ]
+    },
+    {
+      "id": "T1.wet_season.h3.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.wet_season.h3.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.wet_season.h3.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.wet_season.h3.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.wet_season.h3.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3205,
+      "min_raw": -63.7782
+    },
+    {
+      "id": "T1.wet_season.h7.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        7
+      ]
+    },
+    {
+      "id": "T1.wet_season.h7.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.wet_season.h7.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.wet_season.h7.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.wet_season.h7.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.wet_season.h7.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3338,
+      "min_raw": -102.4654
+    },
+    {
+      "id": "T1.wet_season.day1_vs_horizon",
+      "desc": "day-1 quantiles depend on requested horizon?",
+      "status": "INFO",
+      "maxabs_h1_vs_h7": 3.3826,
+      "maxabs_h3_vs_h7": 3.3826
+    },
+    {
+      "id": "T1.dry_season.h1.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        1
+      ]
+    },
+    {
+      "id": "T1.dry_season.h1.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.dry_season.h1.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.dry_season.h1.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.dry_season.h1.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.dry_season.h1.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min_raw": -23.034
+    },
+    {
+      "id": "T1.dry_season.h3.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        3
+      ]
+    },
+    {
+      "id": "T1.dry_season.h3.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.dry_season.h3.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.dry_season.h3.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.dry_season.h3.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.dry_season.h3.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.4455,
+      "min_raw": -23.034
+    },
+    {
+      "id": "T1.dry_season.h7.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        7
+      ]
+    },
+    {
+      "id": "T1.dry_season.h7.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.dry_season.h7.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.dry_season.h7.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.dry_season.h7.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.dry_season.h7.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.4423,
+      "min_raw": -30.4844
+    },
+    {
+      "id": "T1.dry_season.day1_vs_horizon",
+      "desc": "day-1 quantiles depend on requested horizon?",
+      "status": "INFO",
+      "maxabs_h1_vs_h7": 0.7457,
+      "maxabs_h3_vs_h7": 0.7457
+    },
+    {
+      "id": "T1.seasonal_window.h1.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        1
+      ]
+    },
+    {
+      "id": "T1.seasonal_window.h1.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.seasonal_window.h1.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.seasonal_window.h1.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.seasonal_window.h1.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.seasonal_window.h1.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3654,
+      "min_raw": -89.0598
+    },
+    {
+      "id": "T1.seasonal_window.h3.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        3
+      ]
+    },
+    {
+      "id": "T1.seasonal_window.h3.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.seasonal_window.h3.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.seasonal_window.h3.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.seasonal_window.h3.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.seasonal_window.h3.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3558,
+      "min_raw": -89.0598
+    },
+    {
+      "id": "T1.seasonal_window.h7.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        7
+      ]
+    },
+    {
+      "id": "T1.seasonal_window.h7.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.seasonal_window.h7.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.seasonal_window.h7.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.seasonal_window.h7.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.seasonal_window.h7.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3599,
+      "min_raw": -121.0075
+    },
+    {
+      "id": "T1.seasonal_window.day1_vs_horizon",
+      "desc": "day-1 quantiles depend on requested horizon?",
+      "status": "INFO",
+      "maxabs_h1_vs_h7": 3.1498,
+      "maxabs_h3_vs_h7": 3.1498
+    },
+    {
+      "id": "T1.extreme_recent.h1.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        1
+      ]
+    },
+    {
+      "id": "T1.extreme_recent.h1.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.extreme_recent.h1.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.extreme_recent.h1.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.extreme_recent.h1.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.extreme_recent.h1.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3846,
+      "min_raw": -187.7475
+    },
+    {
+      "id": "T1.extreme_recent.h3.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        3
+      ]
+    },
+    {
+      "id": "T1.extreme_recent.h3.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.extreme_recent.h3.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.extreme_recent.h3.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.extreme_recent.h3.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.extreme_recent.h3.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3878,
+      "min_raw": -187.7475
+    },
+    {
+      "id": "T1.extreme_recent.h7.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        7
+      ]
+    },
+    {
+      "id": "T1.extreme_recent.h7.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.extreme_recent.h7.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.extreme_recent.h7.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.extreme_recent.h7.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.extreme_recent.h7.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.4011,
+      "min_raw": -244.195
+    },
+    {
+      "id": "T1.extreme_recent.day1_vs_horizon",
+      "desc": "day-1 quantiles depend on requested horizon?",
+      "status": "INFO",
+      "maxabs_h1_vs_h7": 8.3359,
+      "maxabs_h3_vs_h7": 8.3359
+    },
+    {
+      "id": "T1.all_zero.h1.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        1
+      ]
+    },
+    {
+      "id": "T1.all_zero.h1.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.all_zero.h1.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.all_zero.h1.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.all_zero.h1.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.all_zero.h1.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min_raw": -0.0001
+    },
+    {
+      "id": "T1.all_zero.h3.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        3
+      ]
+    },
+    {
+      "id": "T1.all_zero.h3.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.all_zero.h3.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.all_zero.h3.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.all_zero.h3.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.all_zero.h3.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min_raw": -0.0001
+    },
+    {
+      "id": "T1.all_zero.h7.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        7
+      ]
+    },
+    {
+      "id": "T1.all_zero.h7.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.all_zero.h7.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.all_zero.h7.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.all_zero.h7.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.all_zero.h7.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min_raw": -0.0001
+    },
+    {
+      "id": "T1.all_zero.day1_vs_horizon",
+      "desc": "day-1 quantiles depend on requested horizon?",
+      "status": "INFO",
+      "maxabs_h1_vs_h7": 0.0,
+      "maxabs_h3_vs_h7": 0.0
+    },
+    {
+      "id": "T1.single_spike.h1.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        1
+      ]
+    },
+    {
+      "id": "T1.single_spike.h1.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.single_spike.h1.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.single_spike.h1.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.single_spike.h1.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.single_spike.h1.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min_raw": -88.5525
+    },
+    {
+      "id": "T1.single_spike.h3.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        3
+      ]
+    },
+    {
+      "id": "T1.single_spike.h3.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.single_spike.h3.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.single_spike.h3.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.single_spike.h3.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.single_spike.h3.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.4487,
+      "min_raw": -88.5525
+    },
+    {
+      "id": "T1.single_spike.h7.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        7
+      ]
+    },
+    {
+      "id": "T1.single_spike.h7.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.single_spike.h7.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.single_spike.h7.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.single_spike.h7.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.single_spike.h7.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.4492,
+      "min_raw": -108.2551
+    },
+    {
+      "id": "T1.single_spike.day1_vs_horizon",
+      "desc": "day-1 quantiles depend on requested horizon?",
+      "status": "INFO",
+      "maxabs_h1_vs_h7": 2.7887,
+      "maxabs_h3_vs_h7": 2.7887
+    },
+    {
+      "id": "T1.nan_gaps.h1.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        1
+      ]
+    },
+    {
+      "id": "T1.nan_gaps.h1.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.nan_gaps.h1.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.nan_gaps.h1.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.nan_gaps.h1.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.nan_gaps.h1.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3654,
+      "min_raw": -85.3916
+    },
+    {
+      "id": "T1.nan_gaps.h3.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        3
+      ]
+    },
+    {
+      "id": "T1.nan_gaps.h3.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.nan_gaps.h3.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.nan_gaps.h3.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.nan_gaps.h3.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.nan_gaps.h3.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.375,
+      "min_raw": -85.3916
+    },
+    {
+      "id": "T1.nan_gaps.h7.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        7
+      ]
+    },
+    {
+      "id": "T1.nan_gaps.h7.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.nan_gaps.h7.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.nan_gaps.h7.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.nan_gaps.h7.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.nan_gaps.h7.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3695,
+      "min_raw": -107.713
+    },
+    {
+      "id": "T1.nan_gaps.day1_vs_horizon",
+      "desc": "day-1 quantiles depend on requested horizon?",
+      "status": "INFO",
+      "maxabs_h1_vs_h7": 6.4768,
+      "maxabs_h3_vs_h7": 6.4768
+    },
+    {
+      "id": "T1.integer_mm.h1.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        1
+      ]
+    },
+    {
+      "id": "T1.integer_mm.h1.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.integer_mm.h1.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.integer_mm.h1.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.integer_mm.h1.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.integer_mm.h1.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3365,
+      "min_raw": -54.8493
+    },
+    {
+      "id": "T1.integer_mm.h3.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        3
+      ]
+    },
+    {
+      "id": "T1.integer_mm.h3.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.integer_mm.h3.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.integer_mm.h3.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.integer_mm.h3.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.integer_mm.h3.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3558,
+      "min_raw": -54.8493
+    },
+    {
+      "id": "T1.integer_mm.h7.shape",
+      "desc": "shape (N, Q, h)",
+      "status": "PASS",
+      "shape": [
+        8,
+        13,
+        7
+      ]
+    },
+    {
+      "id": "T1.integer_mm.h7.finite",
+      "desc": "all quantiles finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.integer_mm.h7.monotone",
+      "desc": "quantiles non-decreasing in level (default)",
+      "status": "PASS",
+      "min_diff": 0.0
+    },
+    {
+      "id": "T1.integer_mm.h7.monotone_raw",
+      "desc": "quantiles non-decreasing in level (raw)",
+      "status": "PASS"
+    },
+    {
+      "id": "T1.integer_mm.h7.nonneg",
+      "desc": "default output >= 0 (clip_nonnegative)",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T1.integer_mm.h7.nonneg_raw",
+      "desc": "raw model output below 0 (before clipping)",
+      "status": "INFO",
+      "frac_negative": 0.3599,
+      "min_raw": -74.8861
+    },
+    {
+      "id": "T1.integer_mm.day1_vs_horizon",
+      "desc": "day-1 quantiles depend on requested horizon?",
+      "status": "INFO",
+      "maxabs_h1_vs_h7": 2.0,
+      "maxabs_h3_vs_h7": 2.0
+    },
+    {
+      "id": "T2.wet_season.def.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.sum.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.sum.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.sum.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.max.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.max.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.max.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.min.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.min.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.min.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.def.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.0673
+    },
+    {
+      "id": "T2.wet_season.def.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.sum.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2885,
+      "min": -63.7782
+    },
+    {
+      "id": "T2.wet_season.raw.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.sum.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3173,
+      "min": -243.3007
+    },
+    {
+      "id": "T2.wet_season.raw.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.sum.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3462,
+      "min": -732.8969
+    },
+    {
+      "id": "T2.wet_season.raw.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.max.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2885,
+      "min": -63.7782
+    },
+    {
+      "id": "T2.wet_season.raw.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.max.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.1731,
+      "min": -36.0812
+    },
+    {
+      "id": "T2.wet_season.raw.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.max.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.1538,
+      "min": -28.7129
+    },
+    {
+      "id": "T2.wet_season.raw.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.min.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2885,
+      "min": -63.7782
+    },
+    {
+      "id": "T2.wet_season.raw.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.min.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4904,
+      "min": -96.4793
+    },
+    {
+      "id": "T2.wet_season.raw.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.min.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.5385,
+      "min": -165.2758
+    },
+    {
+      "id": "T2.wet_season.raw.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.wet_season.raw.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.3558
+    },
+    {
+      "id": "T2.wet_season.raw.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.sum.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.max.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.min.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.h1.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.h3.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.raw.h7.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.h1.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.7115,
+      "median_ratio_aggsum_to_sum_of_medians": 1.0892
+    },
+    {
+      "id": "T2.wet_season.def.h1.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.h3.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.325
+    },
+    {
+      "id": "T2.wet_season.def.h3.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.wet_season.def.h7.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.2847
+    },
+    {
+      "id": "T2.dry_season.def.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.sum.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.sum.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.sum.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.max.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.max.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.max.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.min.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.min.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.min.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.def.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.sum.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -23.034
+    },
+    {
+      "id": "T2.dry_season.raw.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.sum.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -79.336
+    },
+    {
+      "id": "T2.dry_season.raw.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.sum.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -214.5694
+    },
+    {
+      "id": "T2.dry_season.raw.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.max.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -23.034
+    },
+    {
+      "id": "T2.dry_season.raw.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.max.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3077,
+      "min": -11.5696
+    },
+    {
+      "id": "T2.dry_season.raw.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.max.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2596,
+      "min": -9.9544
+    },
+    {
+      "id": "T2.dry_season.raw.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.min.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -23.034
+    },
+    {
+      "id": "T2.dry_season.raw.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.min.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.5577,
+      "min": -33.1013
+    },
+    {
+      "id": "T2.dry_season.raw.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.min.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.6731,
+      "min": -48.2901
+    },
+    {
+      "id": "T2.dry_season.raw.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.dry_season.raw.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.4615
+    },
+    {
+      "id": "T2.dry_season.raw.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.sum.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.max.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.min.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.h1.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.h3.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.raw.h7.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.h1.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.4712,
+      "median_ratio_aggsum_to_sum_of_medians": 0.8597
+    },
+    {
+      "id": "T2.dry_season.def.h1.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.h3.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.4825
+    },
+    {
+      "id": "T2.dry_season.def.h3.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.dry_season.def.h7.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.2989
+    },
+    {
+      "id": "T2.seasonal_window.def.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.sum.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.sum.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.sum.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.max.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.max.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.max.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.min.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.min.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.min.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.def.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "FAIL",
+      "frac_violations": 0.0192
+    },
+    {
+      "id": "T2.seasonal_window.def.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.0288
+    },
+    {
+      "id": "T2.seasonal_window.def.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3654,
+      "min": -89.0598
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3654,
+      "min": -302.962
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3846,
+      "min": -837.5717
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3654,
+      "min": -89.0598
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2404,
+      "min": -41.7407
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2115,
+      "min": -36.0976
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3654,
+      "min": -89.0598
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4904,
+      "min": -131.3108
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.5385,
+      "min": -196.6633
+    },
+    {
+      "id": "T2.seasonal_window.raw.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.seasonal_window.raw.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.3942
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.sum.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.max.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.min.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.h1.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.h3.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.raw.h7.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.h1.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.4519,
+      "median_ratio_aggsum_to_sum_of_medians": 0.9386
+    },
+    {
+      "id": "T2.seasonal_window.def.h1.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.h3.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.3809
+    },
+    {
+      "id": "T2.seasonal_window.def.h3.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.seasonal_window.def.h7.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.4336
+    },
+    {
+      "id": "T2.extreme_recent.def.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.sum.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.sum.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.sum.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.max.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.max.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.max.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.min.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.min.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.min.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.def.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.0769
+    },
+    {
+      "id": "T2.extreme_recent.def.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3846,
+      "min": -187.7475
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -679.5486
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -1851.077
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3846,
+      "min": -187.7475
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2788,
+      "min": -96.9119
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2308,
+      "min": -85.8357
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3846,
+      "min": -187.7475
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.5385,
+      "min": -267.7095
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.6058,
+      "min": -381.3217
+    },
+    {
+      "id": "T2.extreme_recent.raw.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.extreme_recent.raw.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.4615
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.sum.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.max.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.min.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.h1.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.h3.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.raw.h7.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.h1.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.6154,
+      "median_ratio_aggsum_to_sum_of_medians": 0.9018
+    },
+    {
+      "id": "T2.extreme_recent.def.h1.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.h3.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.4868
+    },
+    {
+      "id": "T2.extreme_recent.def.h3.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.extreme_recent.def.h7.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.336
+    },
+    {
+      "id": "T2.all_zero.def.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.sum.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.sum.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.sum.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.max.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.max.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.max.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.min.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.min.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.min.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.def.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.sum.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min": -0.0001
+    },
+    {
+      "id": "T2.all_zero.raw.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.sum.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min": -0.0002
+    },
+    {
+      "id": "T2.all_zero.raw.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.sum.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min": -0.0005
+    },
+    {
+      "id": "T2.all_zero.raw.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.max.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min": -0.0001
+    },
+    {
+      "id": "T2.all_zero.raw.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.max.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min": -0.0
+    },
+    {
+      "id": "T2.all_zero.raw.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.max.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min": -0.0
+    },
+    {
+      "id": "T2.all_zero.raw.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.min.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min": -0.0001
+    },
+    {
+      "id": "T2.all_zero.raw.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.min.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min": -0.0001
+    },
+    {
+      "id": "T2.all_zero.raw.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.min.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.0,
+      "min": -0.0001
+    },
+    {
+      "id": "T2.all_zero.raw.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.all_zero.raw.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.sum.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.max.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.min.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.h1.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.h3.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.raw.h7.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.h1.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.h1.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.h3.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.h3.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.all_zero.def.h7.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.sum.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.sum.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.sum.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.max.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.max.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.max.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.min.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.min.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.min.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.def.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.sum.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -88.5525
+    },
+    {
+      "id": "T2.single_spike.raw.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.sum.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -288.8697
+    },
+    {
+      "id": "T2.single_spike.raw.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.sum.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -796.9332
+    },
+    {
+      "id": "T2.single_spike.raw.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.max.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -88.5525
+    },
+    {
+      "id": "T2.single_spike.raw.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.max.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3077,
+      "min": -39.1674
+    },
+    {
+      "id": "T2.single_spike.raw.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.max.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2885,
+      "min": -34.9813
+    },
+    {
+      "id": "T2.single_spike.raw.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.min.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.4615,
+      "min": -88.5525
+    },
+    {
+      "id": "T2.single_spike.raw.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.min.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.6058,
+      "min": -126.8212
+    },
+    {
+      "id": "T2.single_spike.raw.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.min.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.6538,
+      "min": -170.5543
+    },
+    {
+      "id": "T2.single_spike.raw.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.single_spike.raw.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.4615
+    },
+    {
+      "id": "T2.single_spike.raw.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.sum.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.max.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.min.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.h1.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.h3.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.raw.h7.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.h1.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.5,
+      "median_ratio_aggsum_to_sum_of_medians": 0.7211
+    },
+    {
+      "id": "T2.single_spike.def.h1.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.h3.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.4029
+    },
+    {
+      "id": "T2.single_spike.def.h3.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.single_spike.def.h7.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.2855
+    },
+    {
+      "id": "T2.nan_gaps.def.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.sum.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.sum.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.sum.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.max.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.max.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.max.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.min.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.min.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.min.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.def.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.0192
+    },
+    {
+      "id": "T2.nan_gaps.def.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3654,
+      "min": -85.3916
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3654,
+      "min": -303.48
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3846,
+      "min": -795.5653
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3654,
+      "min": -85.3916
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2212,
+      "min": -49.2226
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.1827,
+      "min": -34.7183
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3654,
+      "min": -85.3916
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.5192,
+      "min": -124.8238
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.5577,
+      "min": -172.8966
+    },
+    {
+      "id": "T2.nan_gaps.raw.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.nan_gaps.raw.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.3846
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.sum.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.max.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.min.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.h1.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.h3.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.raw.h7.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.h1.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.6538,
+      "median_ratio_aggsum_to_sum_of_medians": 0.8708
+    },
+    {
+      "id": "T2.nan_gaps.def.h1.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.h3.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.1266
+    },
+    {
+      "id": "T2.nan_gaps.def.h3.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.nan_gaps.def.h7.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.2143
+    },
+    {
+      "id": "T2.integer_mm.def.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.sum.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.sum.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.sum.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.max.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.max.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.max.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.min.h1.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.min.h3.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.min.h7.nonneg",
+      "desc": "aggregate >= 0",
+      "status": "PASS",
+      "min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.def.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.0577
+    },
+    {
+      "id": "T2.integer_mm.def.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3365,
+      "min": -54.8493
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3462,
+      "min": -197.5185
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3846,
+      "min": -553.8303
+    },
+    {
+      "id": "T2.integer_mm.raw.max.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.max.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.max.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3365,
+      "min": -54.8493
+    },
+    {
+      "id": "T2.integer_mm.raw.max.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.max.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.max.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.2115,
+      "min": -28.3437
+    },
+    {
+      "id": "T2.integer_mm.raw.max.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.max.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.max.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.1827,
+      "min": -24.6903
+    },
+    {
+      "id": "T2.integer_mm.raw.min.h1.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.min.h1.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.min.h1.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.3365,
+      "min": -54.8493
+    },
+    {
+      "id": "T2.integer_mm.raw.min.h3.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.min.h3.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.min.h3.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.5288,
+      "min": -79.9803
+    },
+    {
+      "id": "T2.integer_mm.raw.min.h7.shape_finite",
+      "desc": "shape (N, Q) and finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.min.h7.monotone",
+      "desc": "quantiles non-decreasing",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.min.h7.nonneg",
+      "desc": "raw aggregate below 0",
+      "status": "INFO",
+      "frac_negative": 0.5481,
+      "min": -120.1943
+    },
+    {
+      "id": "T2.integer_mm.raw.h1.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.h1.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.h3.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.h3.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.h7.min_le_max",
+      "desc": "min_q <= max_q",
+      "status": "PASS"
+    },
+    {
+      "id": "T2.integer_mm.raw.h7.sum_bounds",
+      "desc": "h*min_q <= sum_q <= h*max_q (pathwise-implied bound)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.nesting",
+      "desc": "sum quantiles monotone across windows 1<=3<=7 days",
+      "status": "FAIL",
+      "frac_violations": 0.4135
+    },
+    {
+      "id": "T2.integer_mm.raw.max.nesting",
+      "desc": "max quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.min.nesting",
+      "desc": "min quantiles monotone across windows 1<=3<=7 days",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.sum.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.max.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.min.h1_eq_perstep",
+      "desc": "1-day aggregate == raw per-step day-1 forecast",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.h1.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.h3.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.raw.h7.frechet",
+      "desc": "max_q >= max_t q_t and min_q <= min_t q_t (raw per-step)",
+      "status": "PASS",
+      "frac_violations": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.h1.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.3846,
+      "median_ratio_aggsum_to_sum_of_medians": 1.1429
+    },
+    {
+      "id": "T2.integer_mm.def.h1.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.h3.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.1364
+    },
+    {
+      "id": "T2.integer_mm.def.h3.pl_dependence",
+      "desc": "aggregate with prediction_length=h vs 7 (same steps)",
+      "status": "INFO",
+      "maxabs_sum": 0.0,
+      "maxabs_max": 0.0,
+      "maxabs_min": 0.0
+    },
+    {
+      "id": "T2.integer_mm.def.h7.vs_default_perstep",
+      "desc": "aggregates vs default per-step forecasts (not guaranteed coherent)",
+      "status": "INFO",
+      "frac_bound_violations": 0.0,
+      "median_ratio_aggsum_to_sum_of_medians": 1.0545
+    },
+    {
+      "id": "T3.determinism",
+      "desc": "identical outputs on repeated call (CPU)",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T4.cross_learning_on",
+      "desc": "forecast of one series changes with batch companions (default)",
+      "status": "INFO",
+      "maxabs_mm": 4.37,
+      "maxabs_median_mm": 0.3791
+    },
+    {
+      "id": "T4.cross_learning_off",
+      "desc": "cross_learning=False: forecast independent of batch",
+      "status": "PASS",
+      "maxabs_mm": 1.5e-05
+    },
+    {
+      "id": "T5.all_zero",
+      "desc": "28 dry days -> forecast",
+      "status": "INFO",
+      "max_any_quantile": 0.0
+    },
+    {
+      "id": "T5.all_nan",
+      "desc": "all-missing context -> zero fallback",
+      "status": "PASS"
+    },
+    {
+      "id": "T5.truncation",
+      "desc": "90-day input with context_length=28 == last-28-day input",
+      "status": "PASS",
+      "maxabs": 0.0
+    },
+    {
+      "id": "T5.short_context",
+      "desc": "10-day context runs and is finite",
+      "status": "PASS"
+    },
+    {
+      "id": "T5.integer_snap",
+      "desc": "integer-valued context -> rounded quantiles (snap_integers)",
+      "status": "INFO",
+      "all_integer": true
+    },
+    {
+      "id": "T6.latency.h1.default",
+      "desc": "1 series, per-step",
+      "status": "INFO",
+      "median_ms": 4.99,
+      "p90_ms": 5.33
+    },
+    {
+      "id": "T6.latency.h1.raw",
+      "desc": "1 series, per-step",
+      "status": "INFO",
+      "median_ms": 2.76,
+      "p90_ms": 4.27
+    },
+    {
+      "id": "T6.latency.h3.default",
+      "desc": "1 series, per-step",
+      "status": "INFO",
+      "median_ms": 2.59,
+      "p90_ms": 3.51
+    },
+    {
+      "id": "T6.latency.h3.raw",
+      "desc": "1 series, per-step",
+      "status": "INFO",
+      "median_ms": 3.29,
+      "p90_ms": 3.6
+    },
+    {
+      "id": "T6.latency.h7.default",
+      "desc": "1 series, per-step",
+      "status": "INFO",
+      "median_ms": 2.53,
+      "p90_ms": 2.61
+    },
+    {
+      "id": "T6.latency.h7.raw",
+      "desc": "1 series, per-step",
+      "status": "INFO",
+      "median_ms": 2.23,
+      "p90_ms": 2.34
+    },
+    {
+      "id": "T6.latency.agg_sum_h7",
+      "desc": "1 series, aggregate sum over 7 days",
+      "status": "INFO",
+      "median_ms": 3.71,
+      "p90_ms": 3.83
+    },
+    {
+      "id": "T6.throughput.n1.bs128.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0026,
+      "series_per_s": 386.4,
+      "peak_rss_mb": 896.6
+    },
+    {
+      "id": "T6.throughput.n1.bs512.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0026,
+      "series_per_s": 386.3,
+      "peak_rss_mb": 896.6
+    },
+    {
+      "id": "T6.throughput.n1.bs128.cl1",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0025,
+      "series_per_s": 396.7,
+      "peak_rss_mb": 896.6
+    },
+    {
+      "id": "T6.throughput.n8.bs128.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0035,
+      "series_per_s": 2297.9,
+      "peak_rss_mb": 896.6
+    },
+    {
+      "id": "T6.throughput.n8.bs512.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0033,
+      "series_per_s": 2419.4,
+      "peak_rss_mb": 896.6
+    },
+    {
+      "id": "T6.throughput.n8.bs128.cl1",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0046,
+      "series_per_s": 1732.7,
+      "peak_rss_mb": 896.6
+    },
+    {
+      "id": "T6.throughput.n32.bs128.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0066,
+      "series_per_s": 4858.3,
+      "peak_rss_mb": 896.6
+    },
+    {
+      "id": "T6.throughput.n32.bs512.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0055,
+      "series_per_s": 5803.3,
+      "peak_rss_mb": 896.6
+    },
+    {
+      "id": "T6.throughput.n32.bs128.cl1",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0073,
+      "series_per_s": 4405.3,
+      "peak_rss_mb": 896.6
+    },
+    {
+      "id": "T6.throughput.n128.bs128.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0138,
+      "series_per_s": 9306.3,
+      "peak_rss_mb": 902.9
+    },
+    {
+      "id": "T6.throughput.n128.bs512.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0133,
+      "series_per_s": 9610.5,
+      "peak_rss_mb": 902.9
+    },
+    {
+      "id": "T6.throughput.n128.bs128.cl1",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0203,
+      "series_per_s": 6307.9,
+      "peak_rss_mb": 906.2
+    },
+    {
+      "id": "T6.throughput.n512.bs128.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0695,
+      "series_per_s": 7370.4,
+      "peak_rss_mb": 906.2
+    },
+    {
+      "id": "T6.throughput.n512.bs512.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.1482,
+      "series_per_s": 3454.7,
+      "peak_rss_mb": 931.5
+    },
+    {
+      "id": "T6.throughput.n512.bs128.cl1",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.0933,
+      "series_per_s": 5490.3,
+      "peak_rss_mb": 931.5
+    },
+    {
+      "id": "T6.throughput.n2048.bs128.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.2303,
+      "series_per_s": 8892.9,
+      "peak_rss_mb": 931.5
+    },
+    {
+      "id": "T6.throughput.n2048.bs512.cl0",
+      "desc": "batch per-step h=7 (default)",
+      "status": "INFO",
+      "seconds": 0.2826,
+      "series_per_s": 7247.6,
+      "peak_rss_mb": 934.6
+    }
+  ],
+  "counts": {
+    "PASS": 668,
+    "FAIL": 13,
+    "INFO": 172,
+    "SKIP": 0
+  }
+}

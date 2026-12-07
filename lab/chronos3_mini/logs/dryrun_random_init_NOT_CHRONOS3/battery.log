@@ -1,0 +1,869 @@
+[INFO] T0.info                      model metadata {'class': 'Chronos3Pipeline', 'model_context_length': 512, 'output_patch_size': 16, 'model_prediction_length': 64, 'max_output_patches': 4, 'use_aggregation_head': True, 'has_text_config': False, 'n_parameters': 950986, 'dtype': 'torch.float32', 'device': 'cpu', 'd_model': 128, 'num_layers': 2, 'load_seconds': 0.0, 'rss_mb_after_load': 870.4, 'n_quantiles': 13}
+[PASS] T0.ctx28                     context of 28 days fits model_context_length 
+[PASS] T0.h7                        horizon 7 within one forward pass (no autoregressive unrolling) {'model_prediction_length': 64}
+[PASS] T0.agghead                   checkpoint has the aggregation head (sum/max/min) 
+[PASS] T0.quantiles_sym             quantile levels symmetric and contain 0.5 
+[PASS] T1.wet_season.h1.shape       shape (N, Q, h) {'shape': (8, 13, 1)}
+[PASS] T1.wet_season.h1.finite      all quantiles finite 
+[PASS] T1.wet_season.h1.monotone    quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.wet_season.h1.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.wet_season.h1.nonneg      default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.wet_season.h1.nonneg_raw  raw model output below 0 (before clipping) {'frac_negative': 0.2885, 'min_raw': -63.7782}
+[PASS] T1.wet_season.h3.shape       shape (N, Q, h) {'shape': (8, 13, 3)}
+[PASS] T1.wet_season.h3.finite      all quantiles finite 
+[PASS] T1.wet_season.h3.monotone    quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.wet_season.h3.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.wet_season.h3.nonneg      default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.wet_season.h3.nonneg_raw  raw model output below 0 (before clipping) {'frac_negative': 0.3205, 'min_raw': -63.7782}
+[PASS] T1.wet_season.h7.shape       shape (N, Q, h) {'shape': (8, 13, 7)}
+[PASS] T1.wet_season.h7.finite      all quantiles finite 
+[PASS] T1.wet_season.h7.monotone    quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.wet_season.h7.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.wet_season.h7.nonneg      default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.wet_season.h7.nonneg_raw  raw model output below 0 (before clipping) {'frac_negative': 0.3338, 'min_raw': -102.4654}
+[INFO] T1.wet_season.day1_vs_horizon day-1 quantiles depend on requested horizon? {'maxabs_h1_vs_h7': 3.3826, 'maxabs_h3_vs_h7': 3.3826}
+[PASS] T1.dry_season.h1.shape       shape (N, Q, h) {'shape': (8, 13, 1)}
+[PASS] T1.dry_season.h1.finite      all quantiles finite 
+[PASS] T1.dry_season.h1.monotone    quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.dry_season.h1.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.dry_season.h1.nonneg      default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.dry_season.h1.nonneg_raw  raw model output below 0 (before clipping) {'frac_negative': 0.4615, 'min_raw': -23.034}
+[PASS] T1.dry_season.h3.shape       shape (N, Q, h) {'shape': (8, 13, 3)}
+[PASS] T1.dry_season.h3.finite      all quantiles finite 
+[PASS] T1.dry_season.h3.monotone    quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.dry_season.h3.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.dry_season.h3.nonneg      default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.dry_season.h3.nonneg_raw  raw model output below 0 (before clipping) {'frac_negative': 0.4455, 'min_raw': -23.034}
+[PASS] T1.dry_season.h7.shape       shape (N, Q, h) {'shape': (8, 13, 7)}
+[PASS] T1.dry_season.h7.finite      all quantiles finite 
+[PASS] T1.dry_season.h7.monotone    quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.dry_season.h7.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.dry_season.h7.nonneg      default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.dry_season.h7.nonneg_raw  raw model output below 0 (before clipping) {'frac_negative': 0.4423, 'min_raw': -30.4844}
+[INFO] T1.dry_season.day1_vs_horizon day-1 quantiles depend on requested horizon? {'maxabs_h1_vs_h7': 0.7457, 'maxabs_h3_vs_h7': 0.7457}
+[PASS] T1.seasonal_window.h1.shape  shape (N, Q, h) {'shape': (8, 13, 1)}
+[PASS] T1.seasonal_window.h1.finite all quantiles finite 
+[PASS] T1.seasonal_window.h1.monotone quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.seasonal_window.h1.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.seasonal_window.h1.nonneg default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.seasonal_window.h1.nonneg_raw raw model output below 0 (before clipping) {'frac_negative': 0.3654, 'min_raw': -89.0598}
+[PASS] T1.seasonal_window.h3.shape  shape (N, Q, h) {'shape': (8, 13, 3)}
+[PASS] T1.seasonal_window.h3.finite all quantiles finite 
+[PASS] T1.seasonal_window.h3.monotone quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.seasonal_window.h3.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.seasonal_window.h3.nonneg default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.seasonal_window.h3.nonneg_raw raw model output below 0 (before clipping) {'frac_negative': 0.3558, 'min_raw': -89.0598}
+[PASS] T1.seasonal_window.h7.shape  shape (N, Q, h) {'shape': (8, 13, 7)}
+[PASS] T1.seasonal_window.h7.finite all quantiles finite 
+[PASS] T1.seasonal_window.h7.monotone quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.seasonal_window.h7.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.seasonal_window.h7.nonneg default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.seasonal_window.h7.nonneg_raw raw model output below 0 (before clipping) {'frac_negative': 0.3599, 'min_raw': -121.0075}
+[INFO] T1.seasonal_window.day1_vs_horizon day-1 quantiles depend on requested horizon? {'maxabs_h1_vs_h7': 3.1498, 'maxabs_h3_vs_h7': 3.1498}
+[PASS] T1.extreme_recent.h1.shape   shape (N, Q, h) {'shape': (8, 13, 1)}
+[PASS] T1.extreme_recent.h1.finite  all quantiles finite 
+[PASS] T1.extreme_recent.h1.monotone quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.extreme_recent.h1.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.extreme_recent.h1.nonneg  default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.extreme_recent.h1.nonneg_raw raw model output below 0 (before clipping) {'frac_negative': 0.3846, 'min_raw': -187.7475}
+[PASS] T1.extreme_recent.h3.shape   shape (N, Q, h) {'shape': (8, 13, 3)}
+[PASS] T1.extreme_recent.h3.finite  all quantiles finite 
+[PASS] T1.extreme_recent.h3.monotone quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.extreme_recent.h3.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.extreme_recent.h3.nonneg  default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.extreme_recent.h3.nonneg_raw raw model output below 0 (before clipping) {'frac_negative': 0.3878, 'min_raw': -187.7475}
+[PASS] T1.extreme_recent.h7.shape   shape (N, Q, h) {'shape': (8, 13, 7)}
+[PASS] T1.extreme_recent.h7.finite  all quantiles finite 
+[PASS] T1.extreme_recent.h7.monotone quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.extreme_recent.h7.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.extreme_recent.h7.nonneg  default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.extreme_recent.h7.nonneg_raw raw model output below 0 (before clipping) {'frac_negative': 0.4011, 'min_raw': -244.195}
+[INFO] T1.extreme_recent.day1_vs_horizon day-1 quantiles depend on requested horizon? {'maxabs_h1_vs_h7': 8.3359, 'maxabs_h3_vs_h7': 8.3359}
+[PASS] T1.all_zero.h1.shape         shape (N, Q, h) {'shape': (8, 13, 1)}
+[PASS] T1.all_zero.h1.finite        all quantiles finite 
+[PASS] T1.all_zero.h1.monotone      quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.all_zero.h1.monotone_raw  quantiles non-decreasing in level (raw) 
+[PASS] T1.all_zero.h1.nonneg        default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.all_zero.h1.nonneg_raw    raw model output below 0 (before clipping) {'frac_negative': 0.0, 'min_raw': -0.0001}
+[PASS] T1.all_zero.h3.shape         shape (N, Q, h) {'shape': (8, 13, 3)}
+[PASS] T1.all_zero.h3.finite        all quantiles finite 
+[PASS] T1.all_zero.h3.monotone      quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.all_zero.h3.monotone_raw  quantiles non-decreasing in level (raw) 
+[PASS] T1.all_zero.h3.nonneg        default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.all_zero.h3.nonneg_raw    raw model output below 0 (before clipping) {'frac_negative': 0.0, 'min_raw': -0.0001}
+[PASS] T1.all_zero.h7.shape         shape (N, Q, h) {'shape': (8, 13, 7)}
+[PASS] T1.all_zero.h7.finite        all quantiles finite 
+[PASS] T1.all_zero.h7.monotone      quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.all_zero.h7.monotone_raw  quantiles non-decreasing in level (raw) 
+[PASS] T1.all_zero.h7.nonneg        default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.all_zero.h7.nonneg_raw    raw model output below 0 (before clipping) {'frac_negative': 0.0, 'min_raw': -0.0001}
+[INFO] T1.all_zero.day1_vs_horizon  day-1 quantiles depend on requested horizon? {'maxabs_h1_vs_h7': 0.0, 'maxabs_h3_vs_h7': 0.0}
+[PASS] T1.single_spike.h1.shape     shape (N, Q, h) {'shape': (8, 13, 1)}
+[PASS] T1.single_spike.h1.finite    all quantiles finite 
+[PASS] T1.single_spike.h1.monotone  quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.single_spike.h1.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.single_spike.h1.nonneg    default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.single_spike.h1.nonneg_raw raw model output below 0 (before clipping) {'frac_negative': 0.4615, 'min_raw': -88.5525}
+[PASS] T1.single_spike.h3.shape     shape (N, Q, h) {'shape': (8, 13, 3)}
+[PASS] T1.single_spike.h3.finite    all quantiles finite 
+[PASS] T1.single_spike.h3.monotone  quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.single_spike.h3.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.single_spike.h3.nonneg    default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.single_spike.h3.nonneg_raw raw model output below 0 (before clipping) {'frac_negative': 0.4487, 'min_raw': -88.5525}
+[PASS] T1.single_spike.h7.shape     shape (N, Q, h) {'shape': (8, 13, 7)}
+[PASS] T1.single_spike.h7.finite    all quantiles finite 
+[PASS] T1.single_spike.h7.monotone  quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.single_spike.h7.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.single_spike.h7.nonneg    default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.single_spike.h7.nonneg_raw raw model output below 0 (before clipping) {'frac_negative': 0.4492, 'min_raw': -108.2551}
+[INFO] T1.single_spike.day1_vs_horizon day-1 quantiles depend on requested horizon? {'maxabs_h1_vs_h7': 2.7887, 'maxabs_h3_vs_h7': 2.7887}
+[PASS] T1.nan_gaps.h1.shape         shape (N, Q, h) {'shape': (8, 13, 1)}
+[PASS] T1.nan_gaps.h1.finite        all quantiles finite 
+[PASS] T1.nan_gaps.h1.monotone      quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.nan_gaps.h1.monotone_raw  quantiles non-decreasing in level (raw) 
+[PASS] T1.nan_gaps.h1.nonneg        default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.nan_gaps.h1.nonneg_raw    raw model output below 0 (before clipping) {'frac_negative': 0.3654, 'min_raw': -85.3916}
+[PASS] T1.nan_gaps.h3.shape         shape (N, Q, h) {'shape': (8, 13, 3)}
+[PASS] T1.nan_gaps.h3.finite        all quantiles finite 
+[PASS] T1.nan_gaps.h3.monotone      quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.nan_gaps.h3.monotone_raw  quantiles non-decreasing in level (raw) 
+[PASS] T1.nan_gaps.h3.nonneg        default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.nan_gaps.h3.nonneg_raw    raw model output below 0 (before clipping) {'frac_negative': 0.375, 'min_raw': -85.3916}
+[PASS] T1.nan_gaps.h7.shape         shape (N, Q, h) {'shape': (8, 13, 7)}
+[PASS] T1.nan_gaps.h7.finite        all quantiles finite 
+[PASS] T1.nan_gaps.h7.monotone      quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.nan_gaps.h7.monotone_raw  quantiles non-decreasing in level (raw) 
+[PASS] T1.nan_gaps.h7.nonneg        default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.nan_gaps.h7.nonneg_raw    raw model output below 0 (before clipping) {'frac_negative': 0.3695, 'min_raw': -107.713}
+[INFO] T1.nan_gaps.day1_vs_horizon  day-1 quantiles depend on requested horizon? {'maxabs_h1_vs_h7': 6.4768, 'maxabs_h3_vs_h7': 6.4768}
+[PASS] T1.integer_mm.h1.shape       shape (N, Q, h) {'shape': (8, 13, 1)}
+[PASS] T1.integer_mm.h1.finite      all quantiles finite 
+[PASS] T1.integer_mm.h1.monotone    quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.integer_mm.h1.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.integer_mm.h1.nonneg      default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.integer_mm.h1.nonneg_raw  raw model output below 0 (before clipping) {'frac_negative': 0.3365, 'min_raw': -54.8493}
+[PASS] T1.integer_mm.h3.shape       shape (N, Q, h) {'shape': (8, 13, 3)}
+[PASS] T1.integer_mm.h3.finite      all quantiles finite 
+[PASS] T1.integer_mm.h3.monotone    quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.integer_mm.h3.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.integer_mm.h3.nonneg      default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.integer_mm.h3.nonneg_raw  raw model output below 0 (before clipping) {'frac_negative': 0.3558, 'min_raw': -54.8493}
+[PASS] T1.integer_mm.h7.shape       shape (N, Q, h) {'shape': (8, 13, 7)}
+[PASS] T1.integer_mm.h7.finite      all quantiles finite 
+[PASS] T1.integer_mm.h7.monotone    quantiles non-decreasing in level (default) {'min_diff': 0.0}
+[PASS] T1.integer_mm.h7.monotone_raw quantiles non-decreasing in level (raw) 
+[PASS] T1.integer_mm.h7.nonneg      default output >= 0 (clip_nonnegative) {'min': 0.0}
+[INFO] T1.integer_mm.h7.nonneg_raw  raw model output below 0 (before clipping) {'frac_negative': 0.3599, 'min_raw': -74.8861}
+[INFO] T1.integer_mm.day1_vs_horizon day-1 quantiles depend on requested horizon? {'maxabs_h1_vs_h7': 2.0, 'maxabs_h3_vs_h7': 2.0}
+[PASS] T2.wet_season.def.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.def.sum.h1.monotone quantiles non-decreasing 
+[PASS] T2.wet_season.def.sum.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.wet_season.def.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.def.sum.h3.monotone quantiles non-decreasing 
+[PASS] T2.wet_season.def.sum.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.wet_season.def.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.def.sum.h7.monotone quantiles non-decreasing 
+[PASS] T2.wet_season.def.sum.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.wet_season.def.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.def.max.h1.monotone quantiles non-decreasing 
+[PASS] T2.wet_season.def.max.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.wet_season.def.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.def.max.h3.monotone quantiles non-decreasing 
+[PASS] T2.wet_season.def.max.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.wet_season.def.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.def.max.h7.monotone quantiles non-decreasing 
+[PASS] T2.wet_season.def.max.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.wet_season.def.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.def.min.h1.monotone quantiles non-decreasing 
+[PASS] T2.wet_season.def.min.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.wet_season.def.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.def.min.h3.monotone quantiles non-decreasing 
+[PASS] T2.wet_season.def.min.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.wet_season.def.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.def.min.h7.monotone quantiles non-decreasing 
+[PASS] T2.wet_season.def.min.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.wet_season.def.h1.min_le_max min_q <= max_q 
+[PASS] T2.wet_season.def.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.wet_season.def.h3.min_le_max min_q <= max_q 
+[PASS] T2.wet_season.def.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.wet_season.def.h7.min_le_max min_q <= max_q 
+[PASS] T2.wet_season.def.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.wet_season.def.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0673}
+[PASS] T2.wet_season.def.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.wet_season.def.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.wet_season.raw.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.raw.sum.h1.monotone quantiles non-decreasing 
+[INFO] T2.wet_season.raw.sum.h1.nonneg raw aggregate below 0 {'frac_negative': 0.2885, 'min': -63.7782}
+[PASS] T2.wet_season.raw.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.raw.sum.h3.monotone quantiles non-decreasing 
+[INFO] T2.wet_season.raw.sum.h3.nonneg raw aggregate below 0 {'frac_negative': 0.3173, 'min': -243.3007}
+[PASS] T2.wet_season.raw.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.raw.sum.h7.monotone quantiles non-decreasing 
+[INFO] T2.wet_season.raw.sum.h7.nonneg raw aggregate below 0 {'frac_negative': 0.3462, 'min': -732.8969}
+[PASS] T2.wet_season.raw.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.raw.max.h1.monotone quantiles non-decreasing 
+[INFO] T2.wet_season.raw.max.h1.nonneg raw aggregate below 0 {'frac_negative': 0.2885, 'min': -63.7782}
+[PASS] T2.wet_season.raw.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.raw.max.h3.monotone quantiles non-decreasing 
+[INFO] T2.wet_season.raw.max.h3.nonneg raw aggregate below 0 {'frac_negative': 0.1731, 'min': -36.0812}
+[PASS] T2.wet_season.raw.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.raw.max.h7.monotone quantiles non-decreasing 
+[INFO] T2.wet_season.raw.max.h7.nonneg raw aggregate below 0 {'frac_negative': 0.1538, 'min': -28.7129}
+[PASS] T2.wet_season.raw.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.raw.min.h1.monotone quantiles non-decreasing 
+[INFO] T2.wet_season.raw.min.h1.nonneg raw aggregate below 0 {'frac_negative': 0.2885, 'min': -63.7782}
+[PASS] T2.wet_season.raw.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.raw.min.h3.monotone quantiles non-decreasing 
+[INFO] T2.wet_season.raw.min.h3.nonneg raw aggregate below 0 {'frac_negative': 0.4904, 'min': -96.4793}
+[PASS] T2.wet_season.raw.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.wet_season.raw.min.h7.monotone quantiles non-decreasing 
+[INFO] T2.wet_season.raw.min.h7.nonneg raw aggregate below 0 {'frac_negative': 0.5385, 'min': -165.2758}
+[PASS] T2.wet_season.raw.h1.min_le_max min_q <= max_q 
+[PASS] T2.wet_season.raw.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.wet_season.raw.h3.min_le_max min_q <= max_q 
+[PASS] T2.wet_season.raw.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.wet_season.raw.h7.min_le_max min_q <= max_q 
+[PASS] T2.wet_season.raw.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.wet_season.raw.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.3558}
+[PASS] T2.wet_season.raw.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.wet_season.raw.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.wet_season.raw.sum.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.wet_season.raw.max.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.wet_season.raw.min.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.wet_season.raw.h1.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.wet_season.raw.h3.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.wet_season.raw.h7.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[INFO] T2.wet_season.def.h1.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.7115, 'median_ratio_aggsum_to_sum_of_medians': 1.0892}
+[INFO] T2.wet_season.def.h1.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.wet_season.def.h3.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.325}
+[INFO] T2.wet_season.def.h3.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.wet_season.def.h7.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.2847}
+[PASS] T2.dry_season.def.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.def.sum.h1.monotone quantiles non-decreasing 
+[PASS] T2.dry_season.def.sum.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.dry_season.def.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.def.sum.h3.monotone quantiles non-decreasing 
+[PASS] T2.dry_season.def.sum.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.dry_season.def.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.def.sum.h7.monotone quantiles non-decreasing 
+[PASS] T2.dry_season.def.sum.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.dry_season.def.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.def.max.h1.monotone quantiles non-decreasing 
+[PASS] T2.dry_season.def.max.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.dry_season.def.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.def.max.h3.monotone quantiles non-decreasing 
+[PASS] T2.dry_season.def.max.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.dry_season.def.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.def.max.h7.monotone quantiles non-decreasing 
+[PASS] T2.dry_season.def.max.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.dry_season.def.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.def.min.h1.monotone quantiles non-decreasing 
+[PASS] T2.dry_season.def.min.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.dry_season.def.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.def.min.h3.monotone quantiles non-decreasing 
+[PASS] T2.dry_season.def.min.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.dry_season.def.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.def.min.h7.monotone quantiles non-decreasing 
+[PASS] T2.dry_season.def.min.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.dry_season.def.h1.min_le_max min_q <= max_q 
+[PASS] T2.dry_season.def.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.dry_season.def.h3.min_le_max min_q <= max_q 
+[PASS] T2.dry_season.def.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.dry_season.def.h7.min_le_max min_q <= max_q 
+[PASS] T2.dry_season.def.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.dry_season.def.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.dry_season.def.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.dry_season.def.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.dry_season.raw.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.raw.sum.h1.monotone quantiles non-decreasing 
+[INFO] T2.dry_season.raw.sum.h1.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -23.034}
+[PASS] T2.dry_season.raw.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.raw.sum.h3.monotone quantiles non-decreasing 
+[INFO] T2.dry_season.raw.sum.h3.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -79.336}
+[PASS] T2.dry_season.raw.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.raw.sum.h7.monotone quantiles non-decreasing 
+[INFO] T2.dry_season.raw.sum.h7.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -214.5694}
+[PASS] T2.dry_season.raw.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.raw.max.h1.monotone quantiles non-decreasing 
+[INFO] T2.dry_season.raw.max.h1.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -23.034}
+[PASS] T2.dry_season.raw.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.raw.max.h3.monotone quantiles non-decreasing 
+[INFO] T2.dry_season.raw.max.h3.nonneg raw aggregate below 0 {'frac_negative': 0.3077, 'min': -11.5696}
+[PASS] T2.dry_season.raw.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.raw.max.h7.monotone quantiles non-decreasing 
+[INFO] T2.dry_season.raw.max.h7.nonneg raw aggregate below 0 {'frac_negative': 0.2596, 'min': -9.9544}
+[PASS] T2.dry_season.raw.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.raw.min.h1.monotone quantiles non-decreasing 
+[INFO] T2.dry_season.raw.min.h1.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -23.034}
+[PASS] T2.dry_season.raw.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.raw.min.h3.monotone quantiles non-decreasing 
+[INFO] T2.dry_season.raw.min.h3.nonneg raw aggregate below 0 {'frac_negative': 0.5577, 'min': -33.1013}
+[PASS] T2.dry_season.raw.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.dry_season.raw.min.h7.monotone quantiles non-decreasing 
+[INFO] T2.dry_season.raw.min.h7.nonneg raw aggregate below 0 {'frac_negative': 0.6731, 'min': -48.2901}
+[PASS] T2.dry_season.raw.h1.min_le_max min_q <= max_q 
+[PASS] T2.dry_season.raw.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.dry_season.raw.h3.min_le_max min_q <= max_q 
+[PASS] T2.dry_season.raw.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.dry_season.raw.h7.min_le_max min_q <= max_q 
+[PASS] T2.dry_season.raw.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.dry_season.raw.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4615}
+[PASS] T2.dry_season.raw.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.dry_season.raw.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.dry_season.raw.sum.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.dry_season.raw.max.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.dry_season.raw.min.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.dry_season.raw.h1.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.dry_season.raw.h3.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.dry_season.raw.h7.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[INFO] T2.dry_season.def.h1.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.4712, 'median_ratio_aggsum_to_sum_of_medians': 0.8597}
+[INFO] T2.dry_season.def.h1.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.dry_season.def.h3.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.4825}
+[INFO] T2.dry_season.def.h3.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.dry_season.def.h7.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.2989}
+[PASS] T2.seasonal_window.def.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.def.sum.h1.monotone quantiles non-decreasing 
+[PASS] T2.seasonal_window.def.sum.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.seasonal_window.def.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.def.sum.h3.monotone quantiles non-decreasing 
+[PASS] T2.seasonal_window.def.sum.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.seasonal_window.def.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.def.sum.h7.monotone quantiles non-decreasing 
+[PASS] T2.seasonal_window.def.sum.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.seasonal_window.def.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.def.max.h1.monotone quantiles non-decreasing 
+[PASS] T2.seasonal_window.def.max.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.seasonal_window.def.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.def.max.h3.monotone quantiles non-decreasing 
+[PASS] T2.seasonal_window.def.max.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.seasonal_window.def.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.def.max.h7.monotone quantiles non-decreasing 
+[PASS] T2.seasonal_window.def.max.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.seasonal_window.def.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.def.min.h1.monotone quantiles non-decreasing 
+[PASS] T2.seasonal_window.def.min.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.seasonal_window.def.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.def.min.h3.monotone quantiles non-decreasing 
+[PASS] T2.seasonal_window.def.min.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.seasonal_window.def.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.def.min.h7.monotone quantiles non-decreasing 
+[PASS] T2.seasonal_window.def.min.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.seasonal_window.def.h1.min_le_max min_q <= max_q 
+[PASS] T2.seasonal_window.def.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.seasonal_window.def.h3.min_le_max min_q <= max_q 
+[PASS] T2.seasonal_window.def.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.seasonal_window.def.h7.min_le_max min_q <= max_q 
+[FAIL] T2.seasonal_window.def.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0192}
+[FAIL] T2.seasonal_window.def.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0288}
+[PASS] T2.seasonal_window.def.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.seasonal_window.def.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.seasonal_window.raw.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.raw.sum.h1.monotone quantiles non-decreasing 
+[INFO] T2.seasonal_window.raw.sum.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3654, 'min': -89.0598}
+[PASS] T2.seasonal_window.raw.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.raw.sum.h3.monotone quantiles non-decreasing 
+[INFO] T2.seasonal_window.raw.sum.h3.nonneg raw aggregate below 0 {'frac_negative': 0.3654, 'min': -302.962}
+[PASS] T2.seasonal_window.raw.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.raw.sum.h7.monotone quantiles non-decreasing 
+[INFO] T2.seasonal_window.raw.sum.h7.nonneg raw aggregate below 0 {'frac_negative': 0.3846, 'min': -837.5717}
+[PASS] T2.seasonal_window.raw.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.raw.max.h1.monotone quantiles non-decreasing 
+[INFO] T2.seasonal_window.raw.max.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3654, 'min': -89.0598}
+[PASS] T2.seasonal_window.raw.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.raw.max.h3.monotone quantiles non-decreasing 
+[INFO] T2.seasonal_window.raw.max.h3.nonneg raw aggregate below 0 {'frac_negative': 0.2404, 'min': -41.7407}
+[PASS] T2.seasonal_window.raw.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.raw.max.h7.monotone quantiles non-decreasing 
+[INFO] T2.seasonal_window.raw.max.h7.nonneg raw aggregate below 0 {'frac_negative': 0.2115, 'min': -36.0976}
+[PASS] T2.seasonal_window.raw.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.raw.min.h1.monotone quantiles non-decreasing 
+[INFO] T2.seasonal_window.raw.min.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3654, 'min': -89.0598}
+[PASS] T2.seasonal_window.raw.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.raw.min.h3.monotone quantiles non-decreasing 
+[INFO] T2.seasonal_window.raw.min.h3.nonneg raw aggregate below 0 {'frac_negative': 0.4904, 'min': -131.3108}
+[PASS] T2.seasonal_window.raw.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.seasonal_window.raw.min.h7.monotone quantiles non-decreasing 
+[INFO] T2.seasonal_window.raw.min.h7.nonneg raw aggregate below 0 {'frac_negative': 0.5385, 'min': -196.6633}
+[PASS] T2.seasonal_window.raw.h1.min_le_max min_q <= max_q 
+[PASS] T2.seasonal_window.raw.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.seasonal_window.raw.h3.min_le_max min_q <= max_q 
+[PASS] T2.seasonal_window.raw.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.seasonal_window.raw.h7.min_le_max min_q <= max_q 
+[PASS] T2.seasonal_window.raw.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.seasonal_window.raw.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.3942}
+[PASS] T2.seasonal_window.raw.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.seasonal_window.raw.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.seasonal_window.raw.sum.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.seasonal_window.raw.max.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.seasonal_window.raw.min.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.seasonal_window.raw.h1.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.seasonal_window.raw.h3.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.seasonal_window.raw.h7.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[INFO] T2.seasonal_window.def.h1.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.4519, 'median_ratio_aggsum_to_sum_of_medians': 0.9386}
+[INFO] T2.seasonal_window.def.h1.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.seasonal_window.def.h3.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.3809}
+[INFO] T2.seasonal_window.def.h3.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.seasonal_window.def.h7.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.4336}
+[PASS] T2.extreme_recent.def.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.def.sum.h1.monotone quantiles non-decreasing 
+[PASS] T2.extreme_recent.def.sum.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.extreme_recent.def.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.def.sum.h3.monotone quantiles non-decreasing 
+[PASS] T2.extreme_recent.def.sum.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.extreme_recent.def.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.def.sum.h7.monotone quantiles non-decreasing 
+[PASS] T2.extreme_recent.def.sum.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.extreme_recent.def.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.def.max.h1.monotone quantiles non-decreasing 
+[PASS] T2.extreme_recent.def.max.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.extreme_recent.def.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.def.max.h3.monotone quantiles non-decreasing 
+[PASS] T2.extreme_recent.def.max.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.extreme_recent.def.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.def.max.h7.monotone quantiles non-decreasing 
+[PASS] T2.extreme_recent.def.max.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.extreme_recent.def.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.def.min.h1.monotone quantiles non-decreasing 
+[PASS] T2.extreme_recent.def.min.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.extreme_recent.def.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.def.min.h3.monotone quantiles non-decreasing 
+[PASS] T2.extreme_recent.def.min.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.extreme_recent.def.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.def.min.h7.monotone quantiles non-decreasing 
+[PASS] T2.extreme_recent.def.min.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.extreme_recent.def.h1.min_le_max min_q <= max_q 
+[PASS] T2.extreme_recent.def.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.extreme_recent.def.h3.min_le_max min_q <= max_q 
+[PASS] T2.extreme_recent.def.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.extreme_recent.def.h7.min_le_max min_q <= max_q 
+[PASS] T2.extreme_recent.def.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.extreme_recent.def.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0769}
+[PASS] T2.extreme_recent.def.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.extreme_recent.def.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.extreme_recent.raw.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.raw.sum.h1.monotone quantiles non-decreasing 
+[INFO] T2.extreme_recent.raw.sum.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3846, 'min': -187.7475}
+[PASS] T2.extreme_recent.raw.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.raw.sum.h3.monotone quantiles non-decreasing 
+[INFO] T2.extreme_recent.raw.sum.h3.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -679.5486}
+[PASS] T2.extreme_recent.raw.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.raw.sum.h7.monotone quantiles non-decreasing 
+[INFO] T2.extreme_recent.raw.sum.h7.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -1851.077}
+[PASS] T2.extreme_recent.raw.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.raw.max.h1.monotone quantiles non-decreasing 
+[INFO] T2.extreme_recent.raw.max.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3846, 'min': -187.7475}
+[PASS] T2.extreme_recent.raw.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.raw.max.h3.monotone quantiles non-decreasing 
+[INFO] T2.extreme_recent.raw.max.h3.nonneg raw aggregate below 0 {'frac_negative': 0.2788, 'min': -96.9119}
+[PASS] T2.extreme_recent.raw.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.raw.max.h7.monotone quantiles non-decreasing 
+[INFO] T2.extreme_recent.raw.max.h7.nonneg raw aggregate below 0 {'frac_negative': 0.2308, 'min': -85.8357}
+[PASS] T2.extreme_recent.raw.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.raw.min.h1.monotone quantiles non-decreasing 
+[INFO] T2.extreme_recent.raw.min.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3846, 'min': -187.7475}
+[PASS] T2.extreme_recent.raw.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.raw.min.h3.monotone quantiles non-decreasing 
+[INFO] T2.extreme_recent.raw.min.h3.nonneg raw aggregate below 0 {'frac_negative': 0.5385, 'min': -267.7095}
+[PASS] T2.extreme_recent.raw.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.extreme_recent.raw.min.h7.monotone quantiles non-decreasing 
+[INFO] T2.extreme_recent.raw.min.h7.nonneg raw aggregate below 0 {'frac_negative': 0.6058, 'min': -381.3217}
+[PASS] T2.extreme_recent.raw.h1.min_le_max min_q <= max_q 
+[PASS] T2.extreme_recent.raw.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.extreme_recent.raw.h3.min_le_max min_q <= max_q 
+[PASS] T2.extreme_recent.raw.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.extreme_recent.raw.h7.min_le_max min_q <= max_q 
+[PASS] T2.extreme_recent.raw.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.extreme_recent.raw.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4615}
+[PASS] T2.extreme_recent.raw.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.extreme_recent.raw.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.extreme_recent.raw.sum.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.extreme_recent.raw.max.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.extreme_recent.raw.min.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.extreme_recent.raw.h1.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.extreme_recent.raw.h3.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.extreme_recent.raw.h7.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[INFO] T2.extreme_recent.def.h1.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.6154, 'median_ratio_aggsum_to_sum_of_medians': 0.9018}
+[INFO] T2.extreme_recent.def.h1.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.extreme_recent.def.h3.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.4868}
+[INFO] T2.extreme_recent.def.h3.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.extreme_recent.def.h7.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.336}
+[PASS] T2.all_zero.def.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.def.sum.h1.monotone quantiles non-decreasing 
+[PASS] T2.all_zero.def.sum.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.all_zero.def.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.def.sum.h3.monotone quantiles non-decreasing 
+[PASS] T2.all_zero.def.sum.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.all_zero.def.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.def.sum.h7.monotone quantiles non-decreasing 
+[PASS] T2.all_zero.def.sum.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.all_zero.def.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.def.max.h1.monotone quantiles non-decreasing 
+[PASS] T2.all_zero.def.max.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.all_zero.def.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.def.max.h3.monotone quantiles non-decreasing 
+[PASS] T2.all_zero.def.max.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.all_zero.def.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.def.max.h7.monotone quantiles non-decreasing 
+[PASS] T2.all_zero.def.max.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.all_zero.def.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.def.min.h1.monotone quantiles non-decreasing 
+[PASS] T2.all_zero.def.min.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.all_zero.def.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.def.min.h3.monotone quantiles non-decreasing 
+[PASS] T2.all_zero.def.min.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.all_zero.def.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.def.min.h7.monotone quantiles non-decreasing 
+[PASS] T2.all_zero.def.min.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.all_zero.def.h1.min_le_max min_q <= max_q 
+[PASS] T2.all_zero.def.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.all_zero.def.h3.min_le_max min_q <= max_q 
+[PASS] T2.all_zero.def.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.all_zero.def.h7.min_le_max min_q <= max_q 
+[PASS] T2.all_zero.def.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.all_zero.def.sum.nesting  sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.all_zero.def.max.nesting  max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.all_zero.def.min.nesting  min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.all_zero.raw.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.raw.sum.h1.monotone quantiles non-decreasing 
+[INFO] T2.all_zero.raw.sum.h1.nonneg raw aggregate below 0 {'frac_negative': 0.0, 'min': -0.0001}
+[PASS] T2.all_zero.raw.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.raw.sum.h3.monotone quantiles non-decreasing 
+[INFO] T2.all_zero.raw.sum.h3.nonneg raw aggregate below 0 {'frac_negative': 0.0, 'min': -0.0002}
+[PASS] T2.all_zero.raw.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.raw.sum.h7.monotone quantiles non-decreasing 
+[INFO] T2.all_zero.raw.sum.h7.nonneg raw aggregate below 0 {'frac_negative': 0.0, 'min': -0.0005}
+[PASS] T2.all_zero.raw.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.raw.max.h1.monotone quantiles non-decreasing 
+[INFO] T2.all_zero.raw.max.h1.nonneg raw aggregate below 0 {'frac_negative': 0.0, 'min': -0.0001}
+[PASS] T2.all_zero.raw.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.raw.max.h3.monotone quantiles non-decreasing 
+[INFO] T2.all_zero.raw.max.h3.nonneg raw aggregate below 0 {'frac_negative': 0.0, 'min': -0.0}
+[PASS] T2.all_zero.raw.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.raw.max.h7.monotone quantiles non-decreasing 
+[INFO] T2.all_zero.raw.max.h7.nonneg raw aggregate below 0 {'frac_negative': 0.0, 'min': -0.0}
+[PASS] T2.all_zero.raw.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.raw.min.h1.monotone quantiles non-decreasing 
+[INFO] T2.all_zero.raw.min.h1.nonneg raw aggregate below 0 {'frac_negative': 0.0, 'min': -0.0001}
+[PASS] T2.all_zero.raw.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.raw.min.h3.monotone quantiles non-decreasing 
+[INFO] T2.all_zero.raw.min.h3.nonneg raw aggregate below 0 {'frac_negative': 0.0, 'min': -0.0001}
+[PASS] T2.all_zero.raw.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.all_zero.raw.min.h7.monotone quantiles non-decreasing 
+[INFO] T2.all_zero.raw.min.h7.nonneg raw aggregate below 0 {'frac_negative': 0.0, 'min': -0.0001}
+[PASS] T2.all_zero.raw.h1.min_le_max min_q <= max_q 
+[PASS] T2.all_zero.raw.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.all_zero.raw.h3.min_le_max min_q <= max_q 
+[PASS] T2.all_zero.raw.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.all_zero.raw.h7.min_le_max min_q <= max_q 
+[PASS] T2.all_zero.raw.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.all_zero.raw.sum.nesting  sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.all_zero.raw.max.nesting  max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.all_zero.raw.min.nesting  min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.all_zero.raw.sum.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.all_zero.raw.max.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.all_zero.raw.min.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.all_zero.raw.h1.frechet   max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.all_zero.raw.h3.frechet   max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.all_zero.raw.h7.frechet   max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[INFO] T2.all_zero.def.h1.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 0.0}
+[INFO] T2.all_zero.def.h1.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.all_zero.def.h3.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 0.0}
+[INFO] T2.all_zero.def.h3.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.all_zero.def.h7.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 0.0}
+[PASS] T2.single_spike.def.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.def.sum.h1.monotone quantiles non-decreasing 
+[PASS] T2.single_spike.def.sum.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.single_spike.def.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.def.sum.h3.monotone quantiles non-decreasing 
+[PASS] T2.single_spike.def.sum.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.single_spike.def.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.def.sum.h7.monotone quantiles non-decreasing 
+[PASS] T2.single_spike.def.sum.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.single_spike.def.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.def.max.h1.monotone quantiles non-decreasing 
+[PASS] T2.single_spike.def.max.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.single_spike.def.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.def.max.h3.monotone quantiles non-decreasing 
+[PASS] T2.single_spike.def.max.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.single_spike.def.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.def.max.h7.monotone quantiles non-decreasing 
+[PASS] T2.single_spike.def.max.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.single_spike.def.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.def.min.h1.monotone quantiles non-decreasing 
+[PASS] T2.single_spike.def.min.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.single_spike.def.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.def.min.h3.monotone quantiles non-decreasing 
+[PASS] T2.single_spike.def.min.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.single_spike.def.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.def.min.h7.monotone quantiles non-decreasing 
+[PASS] T2.single_spike.def.min.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.single_spike.def.h1.min_le_max min_q <= max_q 
+[PASS] T2.single_spike.def.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.single_spike.def.h3.min_le_max min_q <= max_q 
+[PASS] T2.single_spike.def.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.single_spike.def.h7.min_le_max min_q <= max_q 
+[PASS] T2.single_spike.def.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.single_spike.def.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.single_spike.def.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.single_spike.def.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.single_spike.raw.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.raw.sum.h1.monotone quantiles non-decreasing 
+[INFO] T2.single_spike.raw.sum.h1.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -88.5525}
+[PASS] T2.single_spike.raw.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.raw.sum.h3.monotone quantiles non-decreasing 
+[INFO] T2.single_spike.raw.sum.h3.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -288.8697}
+[PASS] T2.single_spike.raw.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.raw.sum.h7.monotone quantiles non-decreasing 
+[INFO] T2.single_spike.raw.sum.h7.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -796.9332}
+[PASS] T2.single_spike.raw.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.raw.max.h1.monotone quantiles non-decreasing 
+[INFO] T2.single_spike.raw.max.h1.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -88.5525}
+[PASS] T2.single_spike.raw.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.raw.max.h3.monotone quantiles non-decreasing 
+[INFO] T2.single_spike.raw.max.h3.nonneg raw aggregate below 0 {'frac_negative': 0.3077, 'min': -39.1674}
+[PASS] T2.single_spike.raw.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.raw.max.h7.monotone quantiles non-decreasing 
+[INFO] T2.single_spike.raw.max.h7.nonneg raw aggregate below 0 {'frac_negative': 0.2885, 'min': -34.9813}
+[PASS] T2.single_spike.raw.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.raw.min.h1.monotone quantiles non-decreasing 
+[INFO] T2.single_spike.raw.min.h1.nonneg raw aggregate below 0 {'frac_negative': 0.4615, 'min': -88.5525}
+[PASS] T2.single_spike.raw.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.raw.min.h3.monotone quantiles non-decreasing 
+[INFO] T2.single_spike.raw.min.h3.nonneg raw aggregate below 0 {'frac_negative': 0.6058, 'min': -126.8212}
+[PASS] T2.single_spike.raw.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.single_spike.raw.min.h7.monotone quantiles non-decreasing 
+[INFO] T2.single_spike.raw.min.h7.nonneg raw aggregate below 0 {'frac_negative': 0.6538, 'min': -170.5543}
+[PASS] T2.single_spike.raw.h1.min_le_max min_q <= max_q 
+[PASS] T2.single_spike.raw.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.single_spike.raw.h3.min_le_max min_q <= max_q 
+[PASS] T2.single_spike.raw.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.single_spike.raw.h7.min_le_max min_q <= max_q 
+[PASS] T2.single_spike.raw.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.single_spike.raw.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4615}
+[PASS] T2.single_spike.raw.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.single_spike.raw.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.single_spike.raw.sum.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.single_spike.raw.max.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.single_spike.raw.min.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.single_spike.raw.h1.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.single_spike.raw.h3.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.single_spike.raw.h7.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[INFO] T2.single_spike.def.h1.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.5, 'median_ratio_aggsum_to_sum_of_medians': 0.7211}
+[INFO] T2.single_spike.def.h1.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.single_spike.def.h3.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.4029}
+[INFO] T2.single_spike.def.h3.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.single_spike.def.h7.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.2855}
+[PASS] T2.nan_gaps.def.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.def.sum.h1.monotone quantiles non-decreasing 
+[PASS] T2.nan_gaps.def.sum.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.nan_gaps.def.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.def.sum.h3.monotone quantiles non-decreasing 
+[PASS] T2.nan_gaps.def.sum.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.nan_gaps.def.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.def.sum.h7.monotone quantiles non-decreasing 
+[PASS] T2.nan_gaps.def.sum.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.nan_gaps.def.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.def.max.h1.monotone quantiles non-decreasing 
+[PASS] T2.nan_gaps.def.max.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.nan_gaps.def.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.def.max.h3.monotone quantiles non-decreasing 
+[PASS] T2.nan_gaps.def.max.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.nan_gaps.def.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.def.max.h7.monotone quantiles non-decreasing 
+[PASS] T2.nan_gaps.def.max.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.nan_gaps.def.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.def.min.h1.monotone quantiles non-decreasing 
+[PASS] T2.nan_gaps.def.min.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.nan_gaps.def.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.def.min.h3.monotone quantiles non-decreasing 
+[PASS] T2.nan_gaps.def.min.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.nan_gaps.def.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.def.min.h7.monotone quantiles non-decreasing 
+[PASS] T2.nan_gaps.def.min.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.nan_gaps.def.h1.min_le_max min_q <= max_q 
+[PASS] T2.nan_gaps.def.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.nan_gaps.def.h3.min_le_max min_q <= max_q 
+[PASS] T2.nan_gaps.def.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.nan_gaps.def.h7.min_le_max min_q <= max_q 
+[PASS] T2.nan_gaps.def.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.nan_gaps.def.sum.nesting  sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0192}
+[PASS] T2.nan_gaps.def.max.nesting  max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.nan_gaps.def.min.nesting  min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.nan_gaps.raw.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.raw.sum.h1.monotone quantiles non-decreasing 
+[INFO] T2.nan_gaps.raw.sum.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3654, 'min': -85.3916}
+[PASS] T2.nan_gaps.raw.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.raw.sum.h3.monotone quantiles non-decreasing 
+[INFO] T2.nan_gaps.raw.sum.h3.nonneg raw aggregate below 0 {'frac_negative': 0.3654, 'min': -303.48}
+[PASS] T2.nan_gaps.raw.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.raw.sum.h7.monotone quantiles non-decreasing 
+[INFO] T2.nan_gaps.raw.sum.h7.nonneg raw aggregate below 0 {'frac_negative': 0.3846, 'min': -795.5653}
+[PASS] T2.nan_gaps.raw.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.raw.max.h1.monotone quantiles non-decreasing 
+[INFO] T2.nan_gaps.raw.max.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3654, 'min': -85.3916}
+[PASS] T2.nan_gaps.raw.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.raw.max.h3.monotone quantiles non-decreasing 
+[INFO] T2.nan_gaps.raw.max.h3.nonneg raw aggregate below 0 {'frac_negative': 0.2212, 'min': -49.2226}
+[PASS] T2.nan_gaps.raw.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.raw.max.h7.monotone quantiles non-decreasing 
+[INFO] T2.nan_gaps.raw.max.h7.nonneg raw aggregate below 0 {'frac_negative': 0.1827, 'min': -34.7183}
+[PASS] T2.nan_gaps.raw.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.raw.min.h1.monotone quantiles non-decreasing 
+[INFO] T2.nan_gaps.raw.min.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3654, 'min': -85.3916}
+[PASS] T2.nan_gaps.raw.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.raw.min.h3.monotone quantiles non-decreasing 
+[INFO] T2.nan_gaps.raw.min.h3.nonneg raw aggregate below 0 {'frac_negative': 0.5192, 'min': -124.8238}
+[PASS] T2.nan_gaps.raw.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.nan_gaps.raw.min.h7.monotone quantiles non-decreasing 
+[INFO] T2.nan_gaps.raw.min.h7.nonneg raw aggregate below 0 {'frac_negative': 0.5577, 'min': -172.8966}
+[PASS] T2.nan_gaps.raw.h1.min_le_max min_q <= max_q 
+[PASS] T2.nan_gaps.raw.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.nan_gaps.raw.h3.min_le_max min_q <= max_q 
+[PASS] T2.nan_gaps.raw.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.nan_gaps.raw.h7.min_le_max min_q <= max_q 
+[PASS] T2.nan_gaps.raw.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.nan_gaps.raw.sum.nesting  sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.3846}
+[PASS] T2.nan_gaps.raw.max.nesting  max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.nan_gaps.raw.min.nesting  min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.nan_gaps.raw.sum.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.nan_gaps.raw.max.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.nan_gaps.raw.min.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.nan_gaps.raw.h1.frechet   max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.nan_gaps.raw.h3.frechet   max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.nan_gaps.raw.h7.frechet   max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[INFO] T2.nan_gaps.def.h1.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.6538, 'median_ratio_aggsum_to_sum_of_medians': 0.8708}
+[INFO] T2.nan_gaps.def.h1.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.nan_gaps.def.h3.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.1266}
+[INFO] T2.nan_gaps.def.h3.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.nan_gaps.def.h7.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.2143}
+[PASS] T2.integer_mm.def.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.def.sum.h1.monotone quantiles non-decreasing 
+[PASS] T2.integer_mm.def.sum.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.integer_mm.def.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.def.sum.h3.monotone quantiles non-decreasing 
+[PASS] T2.integer_mm.def.sum.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.integer_mm.def.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.def.sum.h7.monotone quantiles non-decreasing 
+[PASS] T2.integer_mm.def.sum.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.integer_mm.def.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.def.max.h1.monotone quantiles non-decreasing 
+[PASS] T2.integer_mm.def.max.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.integer_mm.def.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.def.max.h3.monotone quantiles non-decreasing 
+[PASS] T2.integer_mm.def.max.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.integer_mm.def.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.def.max.h7.monotone quantiles non-decreasing 
+[PASS] T2.integer_mm.def.max.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.integer_mm.def.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.def.min.h1.monotone quantiles non-decreasing 
+[PASS] T2.integer_mm.def.min.h1.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.integer_mm.def.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.def.min.h3.monotone quantiles non-decreasing 
+[PASS] T2.integer_mm.def.min.h3.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.integer_mm.def.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.def.min.h7.monotone quantiles non-decreasing 
+[PASS] T2.integer_mm.def.min.h7.nonneg aggregate >= 0 {'min': 0.0}
+[PASS] T2.integer_mm.def.h1.min_le_max min_q <= max_q 
+[PASS] T2.integer_mm.def.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.integer_mm.def.h3.min_le_max min_q <= max_q 
+[PASS] T2.integer_mm.def.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.integer_mm.def.h7.min_le_max min_q <= max_q 
+[PASS] T2.integer_mm.def.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.integer_mm.def.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0577}
+[PASS] T2.integer_mm.def.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.integer_mm.def.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.integer_mm.raw.sum.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.raw.sum.h1.monotone quantiles non-decreasing 
+[INFO] T2.integer_mm.raw.sum.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3365, 'min': -54.8493}
+[PASS] T2.integer_mm.raw.sum.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.raw.sum.h3.monotone quantiles non-decreasing 
+[INFO] T2.integer_mm.raw.sum.h3.nonneg raw aggregate below 0 {'frac_negative': 0.3462, 'min': -197.5185}
+[PASS] T2.integer_mm.raw.sum.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.raw.sum.h7.monotone quantiles non-decreasing 
+[INFO] T2.integer_mm.raw.sum.h7.nonneg raw aggregate below 0 {'frac_negative': 0.3846, 'min': -553.8303}
+[PASS] T2.integer_mm.raw.max.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.raw.max.h1.monotone quantiles non-decreasing 
+[INFO] T2.integer_mm.raw.max.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3365, 'min': -54.8493}
+[PASS] T2.integer_mm.raw.max.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.raw.max.h3.monotone quantiles non-decreasing 
+[INFO] T2.integer_mm.raw.max.h3.nonneg raw aggregate below 0 {'frac_negative': 0.2115, 'min': -28.3437}
+[PASS] T2.integer_mm.raw.max.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.raw.max.h7.monotone quantiles non-decreasing 
+[INFO] T2.integer_mm.raw.max.h7.nonneg raw aggregate below 0 {'frac_negative': 0.1827, 'min': -24.6903}
+[PASS] T2.integer_mm.raw.min.h1.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.raw.min.h1.monotone quantiles non-decreasing 
+[INFO] T2.integer_mm.raw.min.h1.nonneg raw aggregate below 0 {'frac_negative': 0.3365, 'min': -54.8493}
+[PASS] T2.integer_mm.raw.min.h3.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.raw.min.h3.monotone quantiles non-decreasing 
+[INFO] T2.integer_mm.raw.min.h3.nonneg raw aggregate below 0 {'frac_negative': 0.5288, 'min': -79.9803}
+[PASS] T2.integer_mm.raw.min.h7.shape_finite shape (N, Q) and finite 
+[PASS] T2.integer_mm.raw.min.h7.monotone quantiles non-decreasing 
+[INFO] T2.integer_mm.raw.min.h7.nonneg raw aggregate below 0 {'frac_negative': 0.5481, 'min': -120.1943}
+[PASS] T2.integer_mm.raw.h1.min_le_max min_q <= max_q 
+[PASS] T2.integer_mm.raw.h1.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.integer_mm.raw.h3.min_le_max min_q <= max_q 
+[PASS] T2.integer_mm.raw.h3.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[PASS] T2.integer_mm.raw.h7.min_le_max min_q <= max_q 
+[PASS] T2.integer_mm.raw.h7.sum_bounds h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0}
+[FAIL] T2.integer_mm.raw.sum.nesting sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4135}
+[PASS] T2.integer_mm.raw.max.nesting max quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.integer_mm.raw.min.nesting min quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0}
+[PASS] T2.integer_mm.raw.sum.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.integer_mm.raw.max.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.integer_mm.raw.min.h1_eq_perstep 1-day aggregate == raw per-step day-1 forecast {'maxabs': 0.0}
+[PASS] T2.integer_mm.raw.h1.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.integer_mm.raw.h3.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[PASS] T2.integer_mm.raw.h7.frechet max_q >= max_t q_t and min_q <= min_t q_t (raw per-step) {'frac_violations': 0.0}
+[INFO] T2.integer_mm.def.h1.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.3846, 'median_ratio_aggsum_to_sum_of_medians': 1.1429}
+[INFO] T2.integer_mm.def.h1.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.integer_mm.def.h3.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.1364}
+[INFO] T2.integer_mm.def.h3.pl_dependence aggregate with prediction_length=h vs 7 (same steps) {'maxabs_sum': 0.0, 'maxabs_max': 0.0, 'maxabs_min': 0.0}
+[INFO] T2.integer_mm.def.h7.vs_default_perstep aggregates vs default per-step forecasts (not guaranteed coherent) {'frac_bound_violations': 0.0, 'median_ratio_aggsum_to_sum_of_medians': 1.0545}
+[PASS] T3.determinism               identical outputs on repeated call (CPU) {'maxabs': 0.0}
+[INFO] T4.cross_learning_on         forecast of one series changes with batch companions (default) {'maxabs_mm': 4.37, 'maxabs_median_mm': 0.3791}
+[PASS] T4.cross_learning_off        cross_learning=False: forecast independent of batch {'maxabs_mm': 1.5e-05}
+[INFO] T5.all_zero                  28 dry days -> forecast {'max_any_quantile': 0.0}
+[PASS] T5.all_nan                   all-missing context -> zero fallback 
+[PASS] T5.truncation                90-day input with context_length=28 == last-28-day input {'maxabs': 0.0}
+[PASS] T5.short_context             10-day context runs and is finite 
+[INFO] T5.integer_snap              integer-valued context -> rounded quantiles (snap_integers) {'all_integer': True}
+[INFO] T6.latency.h1.default        1 series, per-step {'median_ms': 4.99, 'p90_ms': 5.33}
+[INFO] T6.latency.h1.raw            1 series, per-step {'median_ms': 2.76, 'p90_ms': 4.27}
+[INFO] T6.latency.h3.default        1 series, per-step {'median_ms': 2.59, 'p90_ms': 3.51}
+[INFO] T6.latency.h3.raw            1 series, per-step {'median_ms': 3.29, 'p90_ms': 3.6}
+[INFO] T6.latency.h7.default        1 series, per-step {'median_ms': 2.53, 'p90_ms': 2.61}
+[INFO] T6.latency.h7.raw            1 series, per-step {'median_ms': 2.23, 'p90_ms': 2.34}
+[INFO] T6.latency.agg_sum_h7        1 series, aggregate sum over 7 days {'median_ms': 3.71, 'p90_ms': 3.83}
+[INFO] T6.throughput.n1.bs128.cl0   batch per-step h=7 (default) {'seconds': 0.0026, 'series_per_s': 386.4, 'peak_rss_mb': 896.6}
+[INFO] T6.throughput.n1.bs512.cl0   batch per-step h=7 (default) {'seconds': 0.0026, 'series_per_s': 386.3, 'peak_rss_mb': 896.6}
+[INFO] T6.throughput.n1.bs128.cl1   batch per-step h=7 (default) {'seconds': 0.0025, 'series_per_s': 396.7, 'peak_rss_mb': 896.6}
+[INFO] T6.throughput.n8.bs128.cl0   batch per-step h=7 (default) {'seconds': 0.0035, 'series_per_s': 2297.9, 'peak_rss_mb': 896.6}
+[INFO] T6.throughput.n8.bs512.cl0   batch per-step h=7 (default) {'seconds': 0.0033, 'series_per_s': 2419.4, 'peak_rss_mb': 896.6}
+[INFO] T6.throughput.n8.bs128.cl1   batch per-step h=7 (default) {'seconds': 0.0046, 'series_per_s': 1732.7, 'peak_rss_mb': 896.6}
+[INFO] T6.throughput.n32.bs128.cl0  batch per-step h=7 (default) {'seconds': 0.0066, 'series_per_s': 4858.3, 'peak_rss_mb': 896.6}
+[INFO] T6.throughput.n32.bs512.cl0  batch per-step h=7 (default) {'seconds': 0.0055, 'series_per_s': 5803.3, 'peak_rss_mb': 896.6}
+[INFO] T6.throughput.n32.bs128.cl1  batch per-step h=7 (default) {'seconds': 0.0073, 'series_per_s': 4405.3, 'peak_rss_mb': 896.6}
+[INFO] T6.throughput.n128.bs128.cl0 batch per-step h=7 (default) {'seconds': 0.0138, 'series_per_s': 9306.3, 'peak_rss_mb': 902.9}
+[INFO] T6.throughput.n128.bs512.cl0 batch per-step h=7 (default) {'seconds': 0.0133, 'series_per_s': 9610.5, 'peak_rss_mb': 902.9}
+[INFO] T6.throughput.n128.bs128.cl1 batch per-step h=7 (default) {'seconds': 0.0203, 'series_per_s': 6307.9, 'peak_rss_mb': 906.2}
+[INFO] T6.throughput.n512.bs128.cl0 batch per-step h=7 (default) {'seconds': 0.0695, 'series_per_s': 7370.4, 'peak_rss_mb': 906.2}
+[INFO] T6.throughput.n512.bs512.cl0 batch per-step h=7 (default) {'seconds': 0.1482, 'series_per_s': 3454.7, 'peak_rss_mb': 931.5}
+[INFO] T6.throughput.n512.bs128.cl1 batch per-step h=7 (default) {'seconds': 0.0933, 'series_per_s': 5490.3, 'peak_rss_mb': 931.5}
+[INFO] T6.throughput.n2048.bs128.cl0 batch per-step h=7 (default) {'seconds': 0.2303, 'series_per_s': 8892.9, 'peak_rss_mb': 931.5}
+[INFO] T6.throughput.n2048.bs512.cl0 batch per-step h=7 (default) {'seconds': 0.2826, 'series_per_s': 7247.6, 'peak_rss_mb': 934.6}
+LABEL: HARNESS DRY-RUN: RANDOM-INIT TOY MODEL — NOT CHRONOS-3 MINI
+counts: {'PASS': 668, 'FAIL': 13, 'INFO': 172, 'SKIP': 0}
+FAILS:
+  T2.wet_season.def.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0673}
+  T2.wet_season.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.3558}
+  T2.dry_season.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4615}
+  T2.seasonal_window.def.h7.sum_bounds: h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0192}
+  T2.seasonal_window.def.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0288}
+  T2.seasonal_window.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.3942}
+  T2.extreme_recent.def.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0769}
+  T2.extreme_recent.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4615}
+  T2.single_spike.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4615}
+  T2.nan_gaps.def.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0192}
+  T2.nan_gaps.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.3846}
+  T2.integer_mm.def.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0577}
+  T2.integer_mm.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4135}

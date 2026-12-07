@@ -1,0 +1,16 @@
+LABEL: HARNESS DRY-RUN: RANDOM-INIT TOY MODEL — NOT CHRONOS-3 MINI
+counts: {'PASS': 668, 'FAIL': 13, 'INFO': 172, 'SKIP': 0}
+FAILS:
+  T2.wet_season.def.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0673}
+  T2.wet_season.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.3558}
+  T2.dry_season.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4615}
+  T2.seasonal_window.def.h7.sum_bounds: h*min_q <= sum_q <= h*max_q (pathwise-implied bound) {'frac_violations': 0.0192}
+  T2.seasonal_window.def.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0288}
+  T2.seasonal_window.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.3942}
+  T2.extreme_recent.def.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0769}
+  T2.extreme_recent.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4615}
+  T2.single_spike.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4615}
+  T2.nan_gaps.def.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0192}
+  T2.nan_gaps.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.3846}
+  T2.integer_mm.def.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.0577}
+  T2.integer_mm.raw.sum.nesting: sum quantiles monotone across windows 1<=3<=7 days {'frac_violations': 0.4135}
